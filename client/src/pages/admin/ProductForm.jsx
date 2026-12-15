@@ -117,7 +117,7 @@ export default function ProductForm() {
           <div className="imgpick">
             {form.image ? <img src={form.image} alt="" /> : <div className="imgpick__ph">بدون عکس</div>}
             <div>
-              <label className="btn btn--yellow filebtn">
+              <label className="btn btn--ghost filebtn">
                 {uploading ? 'در حال بارگذاری…' : 'بارگذاری عکس'}
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={upload} className="sr-only" />
               </label>
@@ -146,7 +146,7 @@ export default function ProductForm() {
 
         <div className="pform__actions">
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn btn--red btn--lg" disabled={busy || uploading}>{busy ? 'در حال ذخیره…' : isNew ? 'ساخت محصول' : 'ذخیرهٔ تغییرات'}</button>
+          <button className="btn btn--primary btn--lg" disabled={busy || uploading}>{busy ? 'در حال ذخیره…' : isNew ? 'ساخت محصول' : 'ذخیرهٔ تغییرات'}</button>
         </div>
       </form>
     </>

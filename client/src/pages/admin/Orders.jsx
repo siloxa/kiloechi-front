@@ -15,10 +15,10 @@ const NEXT = {
 function Ticket({ order, onMove, busy }) {
   const next = NEXT[order.status];
   return (
-    <article className="slip ticket" aria-label={`سفارش ${formatNumber(order.id)}`}>
-      <div className="slip__head">
-        <h3 className="slip__title">#{formatNumber(order.id)}</h3>
-        <span className="slip__meta">{formatDate(order.created_at)}</span>
+    <article className="ticket" aria-label={`سفارش ${formatNumber(order.id)}`}>
+      <div className="ticket__head">
+        <h3 className="ticket__title">#{formatNumber(order.id)}</h3>
+        <span className="ticket__time">{formatDate(order.created_at)}</span>
       </div>
       <ul className="ticket__lines">
         {order.items.map((it) => (
@@ -35,7 +35,7 @@ function Ticket({ order, onMove, busy }) {
       </p>
       <div className="ticket__actions">
         {next && (
-          <button className="btn btn--ink btn--sm" disabled={busy} onClick={() => onMove(order, next.to)}>{next.label}</button>
+          <button className="btn btn--dark btn--sm" disabled={busy} onClick={() => onMove(order, next.to)}>{next.label}</button>
         )}
         {['pending', 'confirmed'].includes(order.status) && (
           <button
@@ -98,7 +98,7 @@ export default function Orders() {
             const list = orders.filter((o) => o.status === stage).sort((a, b) => a.id - b.id);
             return (
               <section key={stage} className="rail__col" aria-label={STATUS_LABELS[stage]}>
-                <div className="rail__head"><span>{STATUS_LABELS[stage]}</span><span className="led">{formatNumber(list.length)}</span></div>
+                <div className="rail__head"><span>{STATUS_LABELS[stage]}</span><span className="count">{formatNumber(list.length)}</span></div>
                 {list.length === 0 && <p className="rail__empty">خالی</p>}
                 {list.map((o) => <Ticket key={o.id} order={o} onMove={move} busy={busyId === o.id} />)}
               </section>
@@ -123,8 +123,7 @@ export default function Orders() {
                     <td>{o.items.map((it) => `${formatNumber(it.quantity)}× ${it.name}`).join('، ')}</td>
                     <td>{formatMoney(o.total)}</td>
                     <td>
-                      {o.status === 'completed' && <span className="stamp">تحویل شد</span>}
-                      {o.status === 'cancelled' && <span className="stamp stamp--void">لغو شد</span>}
+                      <StatusBadge status={o.status} />
                       <label className="statuspick">
                         <span className="sr-only">وضعیت سفارش {formatNumber(o.id)}</span>
                         <select value={o.status} onChange={(e) => move(o, e.target.value)} disabled={busyId === o.id}>

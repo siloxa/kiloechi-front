@@ -20,7 +20,7 @@ export default function AdminLayout() {
   const { user, logout } = useAuth();
   const nav = useNavigate();
   const [open, setOpen] = useState(false);
-  // Open orders as an LED count on the Orders link, refreshed while the panel is open.
+  // Open orders as a count on the Orders link, refreshed while the panel is open.
   const [openOrders, setOpenOrders] = useState(0);
   useEffect(() => {
     const load = () => api('/admin/stats').then((s) => setOpenOrders(s.openOrders)).catch(() => {});
@@ -40,7 +40,7 @@ export default function AdminLayout() {
           {NAV.map(({ to, label, Icon, end }) => (
             <NavLink key={to} to={to} end={end}>
               <Icon width={20} height={20} /> {label}
-              {to === '/admin/orders' && openOrders > 0 && <span className="led" aria-label={`${formatNumber(openOrders)} سفارش باز`}>{formatNumber(openOrders)}</span>}
+              {to === '/admin/orders' && openOrders > 0 && <span className="count" aria-label={`${formatNumber(openOrders)} سفارش باز`}>{formatNumber(openOrders)}</span>}
             </NavLink>
           ))}
         </nav>

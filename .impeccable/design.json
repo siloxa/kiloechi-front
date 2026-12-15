@@ -1,229 +1,312 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-22T06:50:07.886Z",
-  "title": "Design System: Kiloechi — The Counter Ticket",
+  "generatedAt": "2026-12-15T15:07:32.559Z",
+  "title": "Design System: Kiloechi — Premium Product Stage",
   "extensions": {
     "colorMeta": {
-      "fryer-red": {
+      "red": {
         "role": "primary",
-        "displayName": "Fryer Red",
-        "canonical": "#d40f14",
+        "displayName": "Red",
+        "canonical": "#e3141b",
         "tonalRamp": [
-          "#3a1213",
-          "#77080b",
-          "#ab0c10",
-          "#e01015",
-          "#f1373c",
-          "#f57073",
-          "#f9a9ab",
-          "#f9ecec"
+          "#3b0e11",
+          "#781015",
+          "#ad1218",
+          "#e3141b",
+          "#ea4f54",
+          "#f18a8d",
+          "#f8c4c6",
+          "#fdefef"
         ]
       },
-      "fryer-red-deep": {
+      "red-press": {
         "role": "primary",
-        "displayName": "Fryer Red Deep",
-        "canonical": "#9c0b0f",
+        "displayName": "Red Press",
+        "canonical": "#c10f15",
         "tonalRamp": [
-          "#3a1213",
-          "#77080b",
-          "#ac0c10",
-          "#e01016",
-          "#f1373c",
-          "#f57074",
-          "#f9a9ab",
-          "#f9ecec"
+          "#340d10",
+          "#670e12",
+          "#940e13",
+          "#c10f15",
+          "#d14b50",
+          "#e0878a",
+          "#f0c3c5",
+          "#fbeeef"
         ]
       },
-      "board-black": {
+      "red-soft": {
         "role": "primary",
-        "displayName": "Board Black",
-        "canonical": "#1a0708",
+        "displayName": "Red Soft",
+        "canonical": "#fdecec",
         "tonalRamp": [
-          "#33191a",
-          "#641b1f",
-          "#91272d",
-          "#bd333a",
-          "#d2565d",
-          "#df868b",
-          "#ecb7b9",
-          "#f7eeee"
+          "#413d3f",
+          "#857c7d",
+          "#c1b4b5",
+          "#fdecec",
+          "#fef1f1",
+          "#fef6f6",
+          "#fffafa",
+          "#fffefe"
         ]
       },
-      "board-black-lit": {
-        "role": "primary",
-        "displayName": "Board Black Lit",
-        "canonical": "#2b0d0f",
-        "tonalRamp": [
-          "#331a1c",
-          "#621e22",
-          "#8d2b31",
-          "#b83840",
-          "#cd5b62",
-          "#db8a8f",
-          "#eab9bc",
-          "#f6eeef"
-        ]
-      },
-      "led-yellow": {
+      "yellow": {
         "role": "secondary",
-        "displayName": "LED Yellow",
-        "canonical": "#ffc400",
+        "displayName": "Yellow",
+        "canonical": "#ffc72c",
         "tonalRamp": [
-          "#3d330f",
-          "#806200",
-          "#b88d00",
-          "#f0b800",
-          "#ffcd29",
-          "#ffdc66",
-          "#ffeaa3",
-          "#faf6eb"
+          "#413515",
+          "#866a1d",
+          "#c29825",
+          "#ffc72c",
+          "#ffd561",
+          "#ffe396",
+          "#fff1ca",
+          "#fffbf0"
         ]
       },
-      "led-yellow-soft": {
+      "yellow-soft": {
         "role": "secondary",
-        "displayName": "LED Yellow Soft",
-        "canonical": "#ffe27a",
+        "displayName": "Yellow Soft",
+        "canonical": "#fff4d6",
         "tonalRamp": [
-          "#3d330f",
-          "#806400",
-          "#b89000",
-          "#f0bb00",
-          "#ffd029",
-          "#ffde66",
-          "#ffeba3",
-          "#faf7eb"
+          "#413f3a",
+          "#868072",
+          "#c2baa4",
+          "#fff4d6",
+          "#fff7e0",
+          "#fffaeb",
+          "#fffcf5",
+          "#fffefc"
         ]
       },
-      "thermal-paper": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Thermal Paper",
-        "canonical": "#fdfdfb",
+        "displayName": "Ink",
+        "canonical": "#111114",
         "tonalRamp": [
-          "#2e2e1f",
-          "#55552a",
-          "#7a7a3d",
-          "#a0a050",
-          "#b8b870",
-          "#cccc99",
-          "#e0e0c2",
-          "#f5f5f0"
+          "#0d0d0f",
+          "#0f0f11",
+          "#101013",
+          "#111114",
+          "#4d4d4f",
+          "#88888a",
+          "#c4c4c4",
+          "#eeeeef"
         ]
       },
-      "cool-counter": {
+      "ink-2": {
         "role": "neutral",
-        "displayName": "Cool Counter",
-        "canonical": "#eceeee",
+        "displayName": "Ink 2",
+        "canonical": "#4a4a52",
         "tonalRamp": [
-          "#252828",
-          "#3c4343",
-          "#576161",
-          "#717f7f",
-          "#8e9a9a",
-          "#aeb7b7",
-          "#cfd4d4",
-          "#f2f3f3"
+          "#1a1a1d",
+          "#2b2b30",
+          "#3b3b41",
+          "#4a4a52",
+          "#77777d",
+          "#a5a5a9",
+          "#d2d2d4",
+          "#f2f2f3"
         ]
       },
-      "thermal-ink": {
+      "ink-3": {
         "role": "neutral",
-        "displayName": "Thermal Ink",
-        "canonical": "#1a1414",
+        "displayName": "Ink 3",
+        "canonical": "#6e6e76",
         "tonalRamp": [
-          "#292323",
-          "#483737",
-          "#685050",
-          "#876868",
-          "#a28686",
-          "#bca9a9",
-          "#d7cbcb",
-          "#f3f1f1"
+          "#222225",
+          "#3d3d42",
+          "#56565c",
+          "#6e6e76",
+          "#929298",
+          "#b7b7bb",
+          "#dbdbdd",
+          "#f5f5f5"
         ]
       },
-      "ink-faded": {
+      "line": {
         "role": "neutral",
-        "displayName": "Ink Faded",
-        "canonical": "#5b5555",
+        "displayName": "Line",
+        "canonical": "#e6e6ea",
         "tonalRamp": [
-          "#272525",
-          "#423e3e",
-          "#5f5959",
-          "#7c7474",
-          "#989090",
-          "#b5b0b0",
-          "#d3d0d0",
-          "#f3f2f2"
+          "#3c3c3e",
+          "#79797c",
+          "#b0b0b3",
+          "#e6e6ea",
+          "#ececef",
+          "#f3f3f5",
+          "#f9f9fa",
+          "#fdfdfe"
         ]
       },
-      "perforation": {
+      "bg": {
         "role": "neutral",
-        "displayName": "Perforation",
-        "canonical": "#cfcac3",
+        "displayName": "Background",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#292724",
-          "#474139",
-          "#665e52",
-          "#857a6b",
-          "#a09688",
-          "#bbb4aa",
-          "#d6d2cc",
-          "#f3f2f1"
+          "#414143",
+          "#868687",
+          "#c2c2c3",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
         ]
       },
-      "ok-green": {
-        "role": "status",
-        "displayName": "OK Green",
-        "canonical": "#157a3f",
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "canonical": "#f4f4f6",
         "tonalRamp": [
-          "#163624",
-          "#136d38",
-          "#1b9d51",
-          "#23cc6a",
-          "#48e087",
-          "#7ce9a9",
-          "#b1f2cc",
-          "#edf8f1"
+          "#3f3f41",
+          "#808082",
+          "#bababc",
+          "#f4f4f6",
+          "#f7f7f8",
+          "#fafafb",
+          "#fcfcfd",
+          "#fefefe"
         ]
       },
-      "error-red": {
-        "role": "status",
-        "displayName": "Error Red",
-        "canonical": "#b00020",
+      "dark": {
+        "role": "neutral",
+        "displayName": "Dark",
+        "canonical": "#0e0e10",
         "tonalRamp": [
-          "#3d0f18",
-          "#800017",
-          "#b80021",
-          "#f0002c",
-          "#ff2950",
-          "#ff6682",
-          "#ffa3b4",
-          "#faebed"
+          "#0c0c0e",
+          "#0d0d0f",
+          "#0e0e10",
+          "#0e0e10",
+          "#4a4a4c",
+          "#878788",
+          "#c3c3c3",
+          "#eeeeee"
+        ]
+      },
+      "dark-2": {
+        "role": "neutral",
+        "displayName": "Dark 2",
+        "canonical": "#1c1c20",
+        "tonalRamp": [
+          "#101012",
+          "#141417",
+          "#18181c",
+          "#1c1c20",
+          "#555558",
+          "#8e8e90",
+          "#c6c6c7",
+          "#efefef"
+        ]
+      },
+      "on-dark-2": {
+        "role": "neutral",
+        "displayName": "On Dark 2",
+        "canonical": "#a8a8b0",
+        "tonalRamp": [
+          "#2e2e32",
+          "#5a5a5f",
+          "#818188",
+          "#a8a8b0",
+          "#bebec4",
+          "#d4d4d8",
+          "#e9e9eb",
+          "#f9f9f9"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "OK",
+        "canonical": "#138a45",
+        "tonalRamp": [
+          "#0e281a",
+          "#104b2a",
+          "#116b37",
+          "#138a45",
+          "#4ea774",
+          "#89c5a2",
+          "#c4e2d1",
+          "#eef7f2"
+        ]
+      },
+      "ok-soft": {
+        "role": "tertiary",
+        "displayName": "OK Soft",
+        "canonical": "#e6f5ec",
+        "tonalRamp": [
+          "#3c3f3f",
+          "#79817d",
+          "#b0bbb5",
+          "#e6f5ec",
+          "#ecf8f1",
+          "#f3faf6",
+          "#f9fdfa",
+          "#fdfefe"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error",
+        "canonical": "#c4141a",
+        "tonalRamp": [
+          "#340e11",
+          "#681014",
+          "#961217",
+          "#c4141a",
+          "#d34f53",
+          "#e28a8d",
+          "#f0c4c6",
+          "#fbefef"
+        ]
+      },
+      "warn-ink": {
+        "role": "tertiary",
+        "displayName": "Warn Ink",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#281d0b",
+          "#4b3307",
+          "#6b4704",
+          "#8a5a00",
+          "#a78340",
+          "#c5ad80",
+          "#e2d6bf",
+          "#f7f3ed"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display (Lalezar)",
-        "purpose": "Hero headline only, yellow on fryer red."
+        "displayName": "Display",
+        "purpose": "Hero headline only; words rise in one by one. Vazirmatn 900."
       },
       "page": {
-        "displayName": "Page title",
-        "purpose": "Page titles on red."
+        "displayName": "Page",
+        "purpose": "One-line page statements such as the 404."
       },
       "heading": {
         "displayName": "Heading",
-        "purpose": "Section and slip titles."
+        "purpose": "Section and page titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card and small slip titles."
+        "purpose": "Featured dish names, card titles, category labels."
+      },
+      "logo": {
+        "displayName": "Logo",
+        "purpose": "The wordmark."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Hero line, totals, dish names."
+        "purpose": "Paragraph under a heading; dish names on tiles."
+      },
+      "mark": {
+        "displayName": "Mark",
+        "purpose": "The K in the logo mark."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text."
+        "purpose": "Running text, line-height 1.75 for Persian."
       },
       "small": {
         "displayName": "Small",
@@ -231,189 +314,183 @@
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Stamps, lamp labels, LED captions."
+        "purpose": "Chips, units, badges."
       },
-      "led-s": {
-        "displayName": "LED small",
-        "purpose": "Steppers, cart count, rail counts (Handjet ELSH 16, ELGR 1)."
-      },
-      "led-m": {
-        "displayName": "LED medium",
-        "purpose": "Board and admin readouts."
-      },
-      "led-l": {
-        "displayName": "LED large",
-        "purpose": "Lamp band."
-      },
-      "led-xl": {
-        "displayName": "LED order number",
-        "purpose": "Your order number on the account board."
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Admin dashboard numbers."
       }
     },
     "shadows": [
       {
-        "name": "shadow-slip",
-        "value": "0 22px 40px -20px rgba(40, 0, 0, 0.55)",
-        "purpose": "Slips, framed photos, your slip."
+        "name": "shadow-lift",
+        "value": "0 30px 60px -30px rgba(17, 17, 20, 0.22)",
+        "purpose": "Floating objects: drawer, quick view, hovered tile."
       },
       {
-        "name": "shadow-sm",
-        "value": "0 4px 10px -4px rgba(26, 7, 8, 0.25)",
-        "purpose": "Buttons, admin cards, the printer bar."
+        "name": "shadow-soft",
+        "value": "0 10px 30px -18px rgba(17, 17, 20, 0.22)",
+        "purpose": "Stepper buttons, close buttons, the cart bar."
       },
       {
-        "name": "led-glow",
-        "value": "0 0 14px rgba(255, 196, 0, 0.5)",
-        "purpose": "Text-shadow emission on LED elements only."
+        "name": "shadow-line",
+        "value": "0 1px 0 #e6e6ea",
+        "purpose": "The header once scrolled."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All state transitions."
+        "purpose": "All CSS state transitions; no overshoot."
       },
       {
         "name": "t-fast",
-        "value": "160ms",
+        "value": "180ms",
         "purpose": "Hover, press, colour."
       },
       {
         "name": "t-med",
-        "value": "320ms",
-        "purpose": "Paper feed, slip print, stamp press."
+        "value": "380ms",
+        "purpose": "Elevation and layout changes."
       },
       {
-        "name": "lamp-sequence",
-        "value": "0.5s per lamp, 0.45s stagger",
-        "purpose": "Lamp band lighting on scroll."
+        "name": "page",
+        "value": "0.6s, y 24 to 0",
+        "purpose": "Route cross-fade (Motion AnimatePresence)."
+      },
+      {
+        "name": "hero-scrub",
+        "value": "GSAP ScrollTrigger, scrub 1",
+        "purpose": "Hero frame opens to full-bleed (pin 1 of 2)."
+      },
+      {
+        "name": "feature-pin",
+        "value": "GSAP ScrollTrigger, pin, scrub 1",
+        "purpose": "Featured dishes travel sideways (pin 2 of 2, ≥641px)."
+      },
+      {
+        "name": "fly-to-cart",
+        "value": "GSAP timeline 0.75s",
+        "purpose": "Dish photo flies into the cart button."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis, duration 1.1",
+        "purpose": "Drives ScrollTrigger; off under reduced motion."
       }
     ],
     "breakpoints": [
       {
+        "name": "tablet",
+        "value": "1024px",
+        "purpose": "Two-column layouts stack."
+      },
+      {
         "name": "phone",
-        "value": "640px"
-      },
-      {
-        "name": "admin-drawer",
-        "value": "900px"
-      },
-      {
-        "name": "board-collapse",
-        "value": "1080px"
-      },
-      {
-        "name": "content-max",
-        "value": "1240px"
+        "value": "640px",
+        "purpose": "Pins off, swipe carousel, two-up tiles, cart bar."
       }
     ]
   },
   "components": [
     {
-      "name": "Ink Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-ink",
-      "description": "Main call to action on red and on paper.",
-      "html": "<button class=\"ds-btn ds-btn-ink\">ثبت سفارش</button>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-btn{min-height:44px;padding:.5rem 1.3rem;border-radius:8px;border:2px solid transparent;font-weight:800;font-family:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.16,1,.3,1),background .16s}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.ds-btn-ink{background:var(--board);color:var(--yellow)}.ds-btn-ink:hover{background:var(--board-2)}"
+      "refersTo": "button-primary",
+      "description": "The one main action in a view.",
+      "html": "<button class=\"ds-btn ds-primary\">سفارش آنلاین</button>",
+      "css": ":host{--red:#e3141b;--red-press:#c10f15;--yellow:#ffc72c;--ink:#111114;--ink-3:#6e6e76;--line:#e6e6ea;--stage:#f4f4f6;font-family:Vazirmatn,system-ui,sans-serif;direction:rtl;color:var(--ink)}.ds-btn{min-height:44px;padding:.55rem 1.4rem;border-radius:999px;border:0;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.ds-primary{background:var(--red);color:#fff}.ds-primary:hover{background:var(--red-press)}.ds-dark{background:var(--ink);color:#fff}.ds-ghost{background:var(--stage);color:var(--ink)}"
     },
     {
-      "name": "Red Button",
+      "name": "Dark Button",
       "kind": "button",
-      "refersTo": "button-red",
-      "description": "Primary action on paper.",
-      "html": "<button class=\"ds-btn ds-btn-red\">ادامه و ثبت سفارش</button>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-btn{min-height:44px;padding:.5rem 1.3rem;border-radius:8px;border:2px solid transparent;font-weight:800;font-family:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.16,1,.3,1),background .16s}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.ds-btn-red{background:var(--red);color:var(--paper)}.ds-btn-red:hover{background:var(--red-deep)}"
+      "refersTo": "button-dark",
+      "description": "Secondary emphasis.",
+      "html": "<button class=\"ds-btn ds-dark\">مشاهدهٔ سبد</button>",
+      "css": ":host{--red:#e3141b;--red-press:#c10f15;--yellow:#ffc72c;--ink:#111114;--ink-3:#6e6e76;--line:#e6e6ea;--stage:#f4f4f6;font-family:Vazirmatn,system-ui,sans-serif;direction:rtl;color:var(--ink)}.ds-btn{min-height:44px;padding:.55rem 1.4rem;border-radius:999px;border:0;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.ds-primary{background:var(--red);color:#fff}.ds-primary:hover{background:var(--red-press)}.ds-dark{background:var(--ink);color:#fff}.ds-ghost{background:var(--stage);color:var(--ink)}"
     },
     {
-      "name": "Yellow Button",
+      "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-yellow",
-      "description": "Secondary action on red.",
-      "html": "<button class=\"ds-btn ds-btn-yellow\">همهٔ تخفیف‌ها</button>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-btn{min-height:44px;padding:.5rem 1.3rem;border-radius:8px;border:2px solid transparent;font-weight:800;font-family:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.16,1,.3,1),background .16s}.ds-btn:hover{transform:translateY(-1px)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.ds-btn-yellow{background:var(--yellow);color:var(--board)}"
+      "refersTo": "button-ghost",
+      "description": "Tertiary action on white.",
+      "html": "<button class=\"ds-btn ds-ghost\">افزودن غذای دیگر</button>",
+      "css": ":host{--red:#e3141b;--red-press:#c10f15;--yellow:#ffc72c;--ink:#111114;--ink-3:#6e6e76;--line:#e6e6ea;--stage:#f4f4f6;font-family:Vazirmatn,system-ui,sans-serif;direction:rtl;color:var(--ink)}.ds-btn{min-height:44px;padding:.55rem 1.4rem;border-radius:999px;border:0;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.ds-primary{background:var(--red);color:#fff}.ds-primary:hover{background:var(--red-press)}.ds-dark{background:var(--ink);color:#fff}.ds-ghost{background:var(--stage);color:var(--ink)}"
     },
     {
-      "name": "Board Readout",
-      "kind": "custom",
-      "refersTo": "board-readout",
-      "description": "LED readout on the call board; shows true data only.",
-      "html": "<div class=\"ds-board\"><span class=\"ds-led\">۴</span><span class=\"ds-word\">در راه<small>شمارهٔ سفارش شما</small></span></div>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-board{display:inline-flex;align-items:center;gap:.8rem;padding:.3rem 1rem;background:#000;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,196,0,.2)}.ds-led{font-family:Handjet,monospace;font-weight:800;font-variation-settings:\"ELSH\" 16,\"ELGR\" 1;font-size:2.4rem;color:var(--yellow);text-shadow:0 0 14px var(--led-glow);line-height:1}.ds-word{font-weight:800;color:var(--yellow);font-size:.875rem;white-space:nowrap}.ds-word small{display:block;color:var(--yellow-soft);font-weight:500;font-size:.8rem}"
-    },
-    {
-      "name": "Slip Row",
-      "kind": "card",
-      "refersTo": "slip",
-      "description": "The one row every dish uses: photo, name, price with stamp, add control.",
-      "html": "<div class=\"ds-slip\"><div class=\"ds-row\"><span class=\"ds-img\"></span><div><strong>فیلهٔ سوخاری</strong><p>فیلهٔ مرغ سوخاری با سس تند و شیرین.</p></div><div class=\"ds-end\"><span class=\"ds-stamp\">۱۰٪ تخفیف</span><b>۳۴۲٬۰۰۰ تومان</b><s>۳۸۰٬۰۰۰ تومان</s><button class=\"ds-add\" aria-label=\"افزودن\">+</button></div></div></div>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-slip{background:var(--paper);color:var(--ink);padding:1rem 1.2rem;border-radius:4px 4px 0 0}.ds-row{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center}.ds-img{width:64px;height:64px;border-radius:8px;background:#eceeee}.ds-row p{margin:.1rem 0 0;color:var(--ink-soft);font-size:.875rem}.ds-end{display:grid;justify-items:end;gap:.2rem}.ds-end s{font-size:.8rem;color:var(--ink-soft);text-decoration-color:var(--red)}.ds-stamp{border:2px solid var(--red);color:var(--red);border-radius:4px;padding:0 .4rem;font-weight:900;font-size:.8rem;transform:rotate(-6deg)}.ds-add{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:var(--paper);font-size:1.4rem;cursor:pointer}.ds-add:hover{background:var(--red-deep)}.ds-add:focus-visible{outline:3px solid var(--red-deep);outline-offset:2px}"
-    },
-    {
-      "name": "LED Stepper",
-      "kind": "input",
-      "refersTo": "stepper",
-      "description": "Quantity control once a dish is on your slip.",
-      "html": "<span class=\"ds-step\"><button aria-label=\"یکی بیشتر\">+</button><span>۲</span><button aria-label=\"یکی کمتر\">−</button></span>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-step{display:inline-flex;align-items:center;border-radius:999px;background:var(--board);padding:2px}.ds-step button{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--yellow);font-size:1.2rem;cursor:pointer}.ds-step button:hover{background:rgba(255,255,255,.1)}.ds-step button:focus-visible{outline:3px solid var(--yellow)}.ds-step span{min-width:1.6em;text-align:center;font-family:Handjet,monospace;font-weight:800;font-variation-settings:\"ELSH\" 16,\"ELGR\" 1;font-size:1.6rem;color:var(--yellow)}"
-    },
-    {
-      "name": "Status Lamps",
-      "kind": "custom",
-      "refersTo": "board-readout",
-      "description": "Five labeled lamps; lit means yellow with glow; the current lamp pulses.",
-      "html": "<ol class=\"ds-lamps\"><li class=\"on\">در انتظار تأیید</li><li class=\"on\">تأیید شد</li><li class=\"on now\">در حال آماده‌سازی</li><li>در راه</li><li>تحویل شد</li></ol>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-lamps{list-style:none;margin:0;padding:1rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;background:var(--board)}.ds-lamps li{display:grid;justify-items:center;gap:.4rem;text-align:center;font-size:.8rem;color:rgba(253,253,251,.6)}.ds-lamps li::before{content:\"\";width:22px;height:22px;border-radius:50%;background:var(--board-2)}.ds-lamps li.on{color:var(--paper)}.ds-lamps li.on::before{background:var(--yellow);box-shadow:0 0 14px var(--led-glow)}.ds-lamps li.now{color:var(--yellow);font-weight:800}"
-    },
-    {
-      "name": "Menu Tab",
+      "name": "Deal Chip",
       "kind": "chip",
-      "refersTo": "tab-selected",
-      "description": "Category tab; the selected one becomes paper with a perforated red edge.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab on\">همه</button><button class=\"ds-tab\">مرغ سوخاری</button></div>",
-      "css": ":host{--red:#d40f14;--red-deep:#9c0b0f;--board:#1a0708;--board-2:#2b0d0f;--yellow:#ffc400;--yellow-soft:#ffe27a;--paper:#fdfdfb;--ink:#1a1414;--ink-soft:#5b5555;--perf:#cfcac3;--led-glow:rgba(255,196,0,.5);font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.ds-tabs{display:flex;gap:.5rem;background:var(--red);padding:.6rem}.ds-tab{min-height:44px;padding:.3rem 1.1rem;border-radius:4px;border:0;background:var(--red-deep);color:var(--paper);font-weight:800;cursor:pointer;font-family:inherit}.ds-tab:hover{background:var(--board-2)}.ds-tab:focus-visible{outline:3px solid var(--yellow)}.ds-tab.on{background:var(--paper) radial-gradient(circle at 50% 100%,var(--red) 3px,transparent 3.5px) bottom/10px 6px repeat-x;color:var(--ink)}"
+      "refersTo": "deal-chip",
+      "description": "Live discount on a dish photo.",
+      "html": "<span class=\"chip\">٪۲۰ تخفیف</span>",
+      "css": ":host{font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.chip{display:inline-block;padding:.15rem .7rem;border-radius:999px;background:#ffc72c;color:#111114;font-weight:900;font-size:.8rem;line-height:1.7}"
+    },
+    {
+      "name": "Product Tile",
+      "kind": "card",
+      "refersTo": "product-tile",
+      "description": "Photo, name, description, price and the red add button.",
+      "html": "<article class=\"tile\"><div class=\"media\"></div><div class=\"body\"><h3>سوخاری ویژه</h3><p>مرغ سوخاری ترد با ادویهٔ مخصوص.</p><div class=\"foot\"><strong>۴۲۰٬۰۰۰ <small>تومان</small></strong><button class=\"add\" aria-label=\"افزودن\">+</button></div></div></article>",
+      "css": ":host{font-family:Vazirmatn,system-ui,sans-serif;direction:rtl;color:#111114}.tile{width:260px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #e6e6ea}.media{aspect-ratio:1/.86;background:#f4f4f6}.body{padding:1rem 1.1rem 1.1rem;display:grid;gap:.3rem}h3{margin:0;font-size:1.15rem;font-weight:800}p{margin:0;color:#6e6e76;font-size:.9rem}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem}small{color:#6e6e76;font-weight:600;font-size:.8rem}.add{width:44px;height:44px;border-radius:999px;border:0;background:#e3141b;color:#fff;font-size:1.4rem}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "card",
+      "description": "Form field on a white card.",
+      "html": "<label class=\"f\"><span>نام کاربری</span><input placeholder=\"مثلاً ali\"></label>",
+      "css": ":host{font-family:Vazirmatn,system-ui,sans-serif;direction:rtl}.f{display:grid;gap:.4rem;font-weight:700;font-size:.9rem}input{min-height:44px;border:1px solid #e6e6ea;border-radius:12px;padding:.4rem .9rem;background:#f4f4f6;font:inherit}input:focus-visible{outline:3px solid #ffc72c;background:#fff;border-color:transparent}"
     }
   ],
   "narrative": {
-    "northStar": "The Counter Ticket (فیش و شماره)",
-    "overview": "Ordering at Kiloechi works like ordering at an Iranian fast-food counter. You take a slip, your number lights up on the red-and-black call board, and it is called hot. The site refuses the delivery-app default of a split photo hero over a row of equal product cards. Its parts are the counter's own: a near-black call board with yellow LED readouts across the top of every page, thermal slips with torn edges that hold the menu, red rubber stamps that land when something changes, and status lamps that light one by one.\n\nPublic pages (home, menu) persuade on a saturated fryer-red field. Working screens (cart, checkout, account, admin) keep the same materials but quieter, with paper on red for customers and a cool counter grey for staff. Everything shown on the board is true: the visitor's own order number and status, or today's real count of discounted dishes, never invented numbers.",
+    "northStar": "Premium Product Stage (صحنهٔ محصول پریمیوم)",
+    "overview": "The food is the hero and stands alone on a calm, bright stage: white and cool studio grey, one confident red block per page, yellow only as a highlight, one dark cinematic stage. One typeface, Vazirmatn, from 900 display to captions. Motion explains cause and effect: the hero frame opens with scroll, featured dishes slide under a pinned stage, a tapped dish flies into the cart. Built after the client rejected the Counter Ticket design as busy, cheap and lifeless; the brief is clean and trustworthy, red and yellow kept.",
     "keyCharacteristics": [
-      "The board is the horizon of every page: sticky, edge to edge, a dot grille behind yellow dot-matrix numerals.",
-      "One slip row is the ruler for every dish on every page (photo, name, description, price, add control).",
-      "Red stamps appear only on state change: discounted, added, delivered, cancelled.",
-      "The added dish lifts forward and prints a new line onto \"your slip\".",
-      "Persian right-to-left throughout, Persian digits, Toman prices, Solar Hijri dates."
+      "Centred, calm first viewport: headline, one lead, one red button, one link, then the framed hero photo.",
+      "Scroll-scrubbed hero frame that opens to full-bleed (pin 1 of 2).",
+      "Pinned featured stage whose dishes travel sideways (pin 2 of 2, desktop and tablet).",
+      "Add-to-cart flight of the dish photo into the dark cart pill with a yellow count.",
+      "One red deals block and one dark tracking stage per page."
     ],
     "rules": [
       {
-        "name": "The Yellow-on-Red Rule",
-        "body": "Yellow sits on red only at display size (the hero headline). Every other yellow text sits on board black.",
+        "name": "One Red Block Rule",
+        "body": "Each page has at most one large red surface; everywhere else red is a button or an accent.",
         "section": "colors"
       },
       {
-        "name": "The Cream Ban Rule",
-        "body": "Paper is thermal white `#fdfdfb` and the admin ground is cool `#eceeee`. Warm cream grounds are out.",
+        "name": "Yellow Is a Highlight Rule",
+        "body": "Yellow marks chips, counts, focus and the steps rail; it never fills a section.",
         "section": "colors"
       },
       {
-        "name": "The One LED Face Rule",
-        "body": "Numbers that are live data (counts, order numbers, quantities) are Handjet dot-matrix. Prices are Vazirmatn with tabular figures, because they are printed, not lit.",
+        "name": "Cool Ground Rule",
+        "body": "Grounds are white and cool grey #f4f4f6; never cream or warm paper.",
+        "section": "colors"
+      },
+      {
+        "name": "One Voice Rule",
+        "body": "Vazirmatn only; hierarchy from weight and size.",
         "section": "typography"
+      },
+      {
+        "name": "Two Pins Rule",
+        "body": "At most two pinned scroll scenes per page, offsets ≤ 24px, staggers ≤ 8 items, all off under reduced motion.",
+        "section": "motion"
       }
     ],
     "dos": [
-      "Do show only true data on the board and in the footer; hide what the owner hasn't provided.",
-      "Do keep every dish in the same slip row, on every page.",
-      "Do mark discounts on the price itself: struck old price plus a red stamp.",
-      "Do keep tap targets at least 44px and focus rings visible (yellow on dark and red, deep red on paper).",
-      "Do respect `prefers-reduced-motion`: no lift, press or feed movement; fades only."
+      "Do let one dish photograph carry each moment.",
+      "Do keep motion causal: scroll reveals the food, add sends it to the cart.",
+      "Do show only facts the restaurant entered; hide what it has not provided.",
+      "Do replace the Unsplash starter photos with the restaurant's own."
     ],
     "donts": [
-      "Don't use emoji or Unicode glyphs as icons; use the 2px-stroke SVG set in `components/Icons.jsx`.",
-      "Don't invent testimonials, branches, ratings, order numbers or prices.",
-      "Don't put yellow text on red below display size.",
-      "Don't use warm cream grounds, gradient text, glass effects, or thick one-side accent borders.",
-      "Don't add a generic numbered \"how it works\" strip; the status lamps tell that story."
+      "Don't bring back slips, boards, stamps, LED numerals or a second display face.",
+      "Don't use emoji or glyph icons, gradient text, glass, kickers, side stripes or hard offset shadows.",
+      "Don't use overshooting spring easings or looping attention motion.",
+      "Don't invent testimonials, ratings, delivery times or branch counts."
     ]
   }
 }

@@ -34,7 +34,7 @@ Kiloechi wants to be remembered for **crispy taste**: the quality and flavor of 
 
 ## Brand Commitments
 
-- Visual identity comes from the Figma "Simple Fried Chicken Website" design the owner chose: red and yellow, a bold display headline, the "Menu" pill, yellow product cards with red name labels, the orange sunburst combo banner, and the red footer.
+- Red and yellow stay the brand colours (originally from the Figma "Simple Fried Chicken Website" design). After the client rejected the "Counter Ticket" design as busy, cheap-looking, not modern and lifeless, the identity became **"Premium Product Stage"**: clean and trustworthy, the food alone on a bright stage, with professional scroll and transition motion. See DESIGN.md.
 - The name "Kiloechi" stays in Latin letters in the logo until the owner gives a Persian wordmark.
 
 ## Evidence on Hand

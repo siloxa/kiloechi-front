@@ -1,120 +1,85 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { api } from '../lib/api.js';
+import { AnimatePresence, motion } from 'motion/react';
 import { useAuth } from '../lib/auth.jsx';
 import { useCart } from '../lib/cart.jsx';
-import { STATUS_LABELS, formatNumber } from '../lib/format.js';
+import { useUI } from '../lib/ui.jsx';
+import { formatNumber } from '../lib/format.js';
 import Logo from './Logo.jsx';
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx';
 
 const LINKS = [
   { to: '/', label: 'خانه', end: true },
   { to: '/menu', label: 'منو' },
-  { to: '/menu?promo=1', label: 'تخفیف‌ها' },
-  { to: '/#contact', label: 'تماس' },
+  { to: '/menu?promo=1', label: 'تخفیف‌ها', promo: true },
+  { to: '/#contact', label: 'تماس با ما', hash: true },
 ];
-const OPEN = ['pending', 'confirmed', 'preparing', 'delivering'];
-
-/**
- * The board's LED readout only ever shows true information: the signed-in customer's own active
- * order number and status, otherwise today's real count of discounted dishes.
- */
-function useReadout(user) {
-  const [state, setState] = useState(null);
-  const loc = useLocation();
-  useEffect(() => {
-    let alive = true;
-    const load = async () => {
-      try {
-        if (user) {
-          const orders = await api('/orders/mine');
-          const active = orders.find((o) => OPEN.includes(o.status));
-          if (active) return alive && setState({ kind: 'order', id: active.id, status: active.status });
-        }
-        const products = await api('/products');
-        if (alive) setState({ kind: 'deals', count: products.filter((p) => p.discount_active).length });
-      } catch {
-        /* the board just stays dark */
-      }
-    };
-    load();
-    const t = user ? setInterval(load, 20000) : null;
-    return () => {
-      alive = false;
-      clearInterval(t);
-    };
-  }, [user, loc.pathname]);
-  return state;
-}
 
 export default function Navbar() {
   const { user } = useAuth();
-  const { count } = useCart();
-  const readout = useReadout(user);
+  const { count, lastAdded } = useCart();
+  const { openDrawer } = useUI();
   const [open, setOpen] = useState(false);
-  const [searching, setSearching] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState('');
   const nav = useNavigate();
   const loc = useLocation();
 
   useEffect(() => setOpen(false), [loc.pathname, loc.search, loc.hash]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const submitSearch = (e) => {
+  const isActive = (l) =>
+    l.promo ? loc.pathname === '/menu' && loc.search.includes('promo=1')
+      : l.hash ? false
+      : l.end ? loc.pathname === l.to
+      : loc.pathname === l.to && !loc.search.includes('promo=1');
+
+  const submit = (e) => {
     e.preventDefault();
-    setSearching(false);
     nav(`/menu?q=${encodeURIComponent(q.trim())}`);
   };
 
   return (
-    <header className="board">
-      <div className="board__inner container">
+    <header className={`hdr ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="hdr__inner wrap">
         <Logo />
-
-        {readout?.kind === 'order' && (
-          <Link to="/account" className="board__readout" aria-label={`سفارش شمارهٔ ${formatNumber(readout.id)}: ${STATUS_LABELS[readout.status]}`}>
-            <span className="led" aria-hidden>{formatNumber(readout.id)}</span>
-            <span className="led-word" aria-hidden>
-              {STATUS_LABELS[readout.status]}
-              <small>شمارهٔ سفارش شما</small>
-            </span>
-          </Link>
-        )}
-        {readout?.kind === 'deals' && readout.count > 0 && (
-          <Link to="/menu?promo=1" className="board__readout" aria-label={`${formatNumber(readout.count)} پیشنهاد تخفیف‌دار امروز`}>
-            <span className="led" aria-hidden>{formatNumber(readout.count)}</span>
-            <span className="led-word" aria-hidden>
-              پیشنهاد امروز
-              <small>تخفیف‌دار، تا تمام نشده</small>
-            </span>
-          </Link>
-        )}
-
-        <nav className={`board__nav ${open ? 'is-open' : ''}`} aria-label="منوی اصلی">
-          {LINKS.map((l) =>
-            l.to.includes('#') || l.to.includes('?') ? (
-              <Link key={l.label} to={l.to}>{l.label}</Link>
-            ) : (
-              <NavLink key={l.label} to={l.to} end={l.end}>{l.label}</NavLink>
-            ),
-          )}
+        <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="منوی اصلی">
+          {LINKS.map((l) => (
+            <NavLink key={l.label} to={l.to} className={() => (isActive(l) ? 'active' : '')}>
+              {l.label}
+              {isActive(l) && <motion.span layoutId="nav-dot" className="nav__dot" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
+            </NavLink>
+          ))}
         </nav>
-
-        <div className="board__actions">
-          {searching ? (
-            <form onSubmit={submitSearch} className="board__search" role="search">
-              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} onBlur={() => !q && setSearching(false)} placeholder="جستجو در منو…" aria-label="جستجو در منو" />
-            </form>
-          ) : (
-            <button className="iconbtn" onClick={() => setSearching(true)} aria-label="جستجو"><SearchIcon /></button>
-          )}
-          <Link to="/cart" className="iconbtn board__cart" aria-label={`فیش شما، ${formatNumber(count)} قلم`}>
-            <CartIcon />
-            {count > 0 && <span className="led" aria-hidden>{formatNumber(count)}</span>}
-          </Link>
-          <Link to={user ? '/account' : '/login'} className="board__account">
-            {user ? user.name.split(' ')[0] : 'ورود'}
-          </Link>
-          <button className="iconbtn board__burger" onClick={() => setOpen((o) => !o)} aria-label="باز و بسته کردن منو" aria-expanded={open}>
+        <div className="hdr__actions">
+          <form className="search" role="search" onSubmit={submit}>
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجوی غذا…" aria-label="جستجو در منو" />
+          </form>
+          <Link to="/menu" className="iconbtn burger-search" aria-label="جستجو" style={{ display: 'none' }}><SearchIcon /></Link>
+          <button id="cart-target" className="cartbtn" onClick={openDrawer} aria-label={`سبد خرید، ${formatNumber(count)} قلم`}>
+            <CartIcon width={20} height={20} />
+            <span className="cartbtn__label">سبد</span>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={`${count}-${lastAdded?.nonce || 0}`}
+                className="cartbtn__count"
+                initial={{ y: -10, opacity: 0, scale: 0.6 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                exit={{ y: 10, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 520, damping: 28 }}
+                aria-hidden
+              >
+                {formatNumber(count)}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+          <Link to={user ? '/account' : '/login'} className="account">{user ? user.name.split(' ')[0] : 'ورود'}</Link>
+          <button className="iconbtn burger" onClick={() => setOpen((o) => !o)} aria-label="باز و بسته کردن منو" aria-expanded={open}>
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>

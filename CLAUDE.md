@@ -13,7 +13,7 @@ The owner wants every piece of work on this project to go through these skills. 
 | Questions about the codebase, architecture, or "where/how does X work" | **graphify**: query `graphify-out/` (`graphify query/explain/path`). After code changes run `graphify update .` (the CLI is `graphify.exe` in the user's Python Scripts folder; excludes are in `graphify-out/.graphify_build.json`) |
 
 Ground rules:
-- The visual identity comes from the Figma "Simple Fried Chicken Website" design (the "Counter Ticket" world in DESIGN.md: fryer red #d40f14, board black, LED yellow #ffc400; Lalezar display, Vazirmatn text, Handjet dot-matrix LED numerals). Treat changes as **refinement** of that world, not a redesign, unless the owner asks for one.
+- The visual identity is **"Premium Product Stage"** (DESIGN.md), chosen after the client rejected the earlier "Counter Ticket" design: white and cool studio grey, one red block per page (red #e3141b), yellow #ffc72c only as a highlight, one dark stage; Vazirmatn only. Motion runs on GSAP ScrollTrigger + Lenis (`client/src/lib/motion.js`) and Motion for React (page transitions, shared layouts, cart); everything respects prefers-reduced-motion. Treat changes as **refinement** of that world, not a redesign, unless the owner asks for one.
 - PRODUCT.md and DESIGN.md at the repo root are the source of truth for product context and design tokens; keep them current when the design changes.
 - The site is **Persian, RTL, Toman** for a **real restaurant**: never invent testimonials, addresses, branches or claims (see PRODUCT.md). Use logical CSS properties.
 - Admin and account pages are "Operate" surfaces (clarity first); the homepage and menu are "Persuade" surfaces.

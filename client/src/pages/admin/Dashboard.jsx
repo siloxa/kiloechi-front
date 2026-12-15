@@ -4,16 +4,15 @@ import { api } from '../../lib/api.js';
 import { formatDate, formatMoney, formatNumber } from '../../lib/format.js';
 import { StatusBadge } from '../account/Account.jsx';
 
-/** One LED readout on the board strip. */
+/** One stat card on the dashboard. */
 function Readout({ label, value, unit, to }) {
   const body = (
     <>
-      <span className="readout__label">{label}</span>
-      <span className="led">{value}</span>
-      {unit && <span className="readout__unit">{unit}</span>}
+      <span className="stat__label">{label}</span>
+      <span className="stat__value">{value}{unit && <small> {unit}</small>}</span>
     </>
   );
-  return to ? <Link to={to} className="readout">{body}</Link> : <div className="readout">{body}</div>;
+  return to ? <Link to={to} className="stat">{body}</Link> : <div className="stat">{body}</div>;
 }
 
 export default function Dashboard() {
@@ -36,10 +35,10 @@ export default function Dashboard() {
     <>
       <div className="admin__head">
         <h1>داشبورد</h1>
-        <Link to="/admin/products/new" className="btn btn--red">افزودن محصول</Link>
+        <Link to="/admin/products/new" className="btn btn--primary">افزودن محصول</Link>
       </div>
-      <div className="readouts">
-        <Readout label="سفارش‌های باز" value={formatNumber(s.openOrders)} unit="روی ریل سفارش‌ها" to="/admin/orders" />
+      <div className="stats">
+        <Readout label="سفارش‌های باز" value={formatNumber(s.openOrders)} to="/admin/orders" />
         <Readout label="فروش امروز" value={formatNumber(s.revenueToday)} unit="تومان" />
         <Readout label="کل فروش" value={formatNumber(s.revenue)} unit="تومان" />
         <Readout label="همهٔ سفارش‌ها" value={formatNumber(s.orders)} to="/admin/orders" />

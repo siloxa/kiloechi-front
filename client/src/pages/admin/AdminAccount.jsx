@@ -44,7 +44,7 @@ export default function AdminAccount() {
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         {msg && <p className="ok" role="status">{msg}</p>}
-        <button className="btn btn--red" disabled={busy}>{busy ? 'در حال ذخیره…' : 'ذخیره'}</button>
+        <button className="btn btn--primary" disabled={busy}>{busy ? 'در حال ذخیره…' : 'ذخیره'}</button>
       </form>
     </>
   );

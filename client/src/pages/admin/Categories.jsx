@@ -34,7 +34,7 @@ export default function Categories() {
       <div className="admin__head"><h1>دسته‌بندی‌ها</h1></div>
       <form className="card row" onSubmit={add}>
         <input className="search" required placeholder="نام دسته‌بندی جدید" aria-label="نام دسته‌بندی جدید" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn btn--red">افزودن</button>
+        <button className="btn btn--primary">افزودن</button>
         {error && <span className="error" role="alert">{error}</span>}
       </form>
       <ul className="card catlist">

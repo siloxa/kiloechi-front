@@ -1,64 +1,68 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { api } from '../../lib/api.js';
 import { useAuth } from '../../lib/auth.jsx';
 import { useCart } from '../../lib/cart.jsx';
 import { PAYMENT_LABELS, STATUS_LABELS, formatDate, formatMoney, formatNumber } from '../../lib/format.js';
 import { CheckIcon } from '../../components/Icons.jsx';
-import { DiscountBadge } from '../../components/ProductCard.jsx';
 import PasswordInput from '../../components/PasswordInput.jsx';
 
 const STEPS = ['pending', 'confirmed', 'preparing', 'delivering', 'completed'];
+const ease = [0.16, 1, 0.3, 1];
 
+/** Status pill: a dot plus its label, never colour alone. Used by the admin panel too. */
 export function StatusBadge({ status }) {
-  return <span className={`status status--${status}`}>{STATUS_LABELS[status] || status}</span>;
+  const kind = status === 'completed' ? 'done' : status === 'cancelled' ? 'void' : 'live';
+  return <span className={`badge badge--${kind}`}>{STATUS_LABELS[status] || status}</span>;
 }
 
-/** Status lamps: each lamp carries its label; the current one pulses. */
-export function Lamps({ status, paper = false, demo = false }) {
-  const step = STEPS.indexOf(status);
+/** Progress line that animates to the current stage; every stage keeps its label. */
+export function Progress({ status, light = false }) {
+  const step = Math.max(0, STEPS.indexOf(status));
   return (
-    <ol className={`lamps ${paper ? 'lamps--paper' : ''}`} aria-label="مراحل سفارش">
-      {STEPS.map((s, i) => (
-        <li key={s} className={!demo && i <= step ? 'is-done' : ''} aria-current={!demo && i === step ? 'step' : undefined}>{STATUS_LABELS[s]}</li>
-      ))}
-    </ol>
+    <div className={`progress ${light ? 'progress--light' : ''}`}>
+      <div className="progress__bar" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-valuetext={STATUS_LABELS[status]}>
+        <motion.div className="progress__fill" initial={{ scaleX: 0 }} animate={{ scaleX: (step + 1) / STEPS.length }} transition={{ duration: 1.1, ease }} />
+      </div>
+      <ol className="progress__steps">
+        {STEPS.map((s, i) => (
+          <li key={s} className={`${i <= step ? 'is-done' : ''} ${i === step ? 'is-current' : ''}`} aria-current={i === step ? 'step' : undefined}>{STATUS_LABELS[s]}</li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
 function OrderCard({ order, onCancel, onReorder }) {
   return (
-    <article className="slip">
-      <div className="slip__head">
-        <h3 className="slip__title">سفارش #{formatNumber(order.id)}</h3>
-        {order.status === 'completed' && <span className="stamp stamp--big">تحویل شد</span>}
-        {order.status === 'cancelled' && <span className="stamp stamp--big stamp--void">لغو شد</span>}
-        <span className="slip__meta">{formatDate(order.created_at)}</span>
+    <motion.article className="card" layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+      <div className="order__head">
+        <h3>سفارش #{formatNumber(order.id)}</h3>
+        <span className="muted small">{formatDate(order.created_at)}</span>
+        <StatusBadge status={order.status} />
       </div>
-      {order.status === 'cancelled' ? <p className="muted small">این سفارش لغو شد.</p> : <Lamps status={order.status} paper />}
-      <ul className="order__lines" style={{ marginTop: '0.8rem' }}>
+      {order.status !== 'cancelled' && order.status !== 'completed' && <Progress status={order.status} light />}
+      <ul className="order__lines">
         {order.items.map((it) => (
           <li key={it.id}>
-            <span>
-              {formatNumber(it.quantity)} × {it.name}
-              {it.discount_percent > 0 && <> <DiscountBadge percent={it.discount_percent} /></>}
-            </span>
+            <span>{formatNumber(it.quantity)} × {it.name}</span>
             <span className="num">{formatMoney(it.final_price * it.quantity)}</span>
           </li>
         ))}
       </ul>
-      <div className="slip__foot">
-        <dl className="totals">
-          {order.discount_total > 0 && <div className="is-save"><dt>صرفه‌جویی</dt><dd>{formatMoney(order.discount_total)}</dd></div>}
-          <div className="is-total"><dt>پرداخت</dt><dd>{formatMoney(order.total)}</dd></div>
-        </dl>
-        <p className="muted small" style={{ margin: 0 }}>{PAYMENT_LABELS[order.payment_method]} · {order.address}</p>
-        <div className="order__actions">
+      <div className="order__foot">
+        <div>
+          <strong className="num">{formatMoney(order.total)}</strong>
+          {order.discount_total > 0 && <span className="ok small"> · {formatMoney(order.discount_total)} صرفه‌جویی</span>}
+          <div className="muted small">{PAYMENT_LABELS[order.payment_method]}</div>
+        </div>
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
           {order.status === 'pending' && <button className="btn btn--danger btn--sm" onClick={() => onCancel(order)}>لغو سفارش</button>}
-          <button className="btn btn--ink btn--sm" onClick={() => onReorder(order)}>سفارش دوباره</button>
+          <button className="btn btn--ghost btn--sm" onClick={() => onReorder(order)}>سفارش دوباره</button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -84,7 +88,7 @@ function Profile() {
   };
 
   return (
-    <form className="paper form" onSubmit={save}>
+    <form className="card form sticky-card" onSubmit={save}>
       <h2>حساب کاربری</h2>
       <label>نام<input required value={form.name} onChange={set('name')} /></label>
       <label>نام کاربری<input dir="ltr" value={user.username} disabled /></label>
@@ -92,12 +96,14 @@ function Profile() {
       <label>نشانی پیش‌فرض<textarea rows={3} value={form.address} onChange={set('address')} /></label>
       <details>
         <summary>تغییر رمز عبور</summary>
-        <label>رمز عبور فعلی<PasswordInput value={form.currentPassword} onChange={set('currentPassword')} autoComplete="current-password" /></label>
-        <label>رمز عبور جدید<PasswordInput minLength={6} value={form.newPassword} onChange={set('newPassword')} autoComplete="new-password" /></label>
+        <div className="form" style={{ marginTop: '0.6rem' }}>
+          <label>رمز عبور فعلی<PasswordInput value={form.currentPassword} onChange={set('currentPassword')} autoComplete="current-password" /></label>
+          <label>رمز عبور جدید<PasswordInput minLength={6} value={form.newPassword} onChange={set('newPassword')} autoComplete="new-password" /></label>
+        </div>
       </details>
       {error && <p className="error" role="alert">{error}</p>}
-      {msg && <p className="ok" role="status">{msg}</p>}
-      <button className="btn btn--red">ذخیره</button>
+      <AnimatePresence>{msg && <motion.p className="ok" role="status" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{msg}</motion.p>}</AnimatePresence>
+      <button className="btn btn--dark">ذخیره</button>
     </form>
   );
 }
@@ -144,36 +150,39 @@ export default function Account() {
   };
 
   return (
-    <section className="page container">
-      <div className="section__head">
-        <h1 className="page__title" style={{ margin: 0 }}>سلام، {user.name.split(' ')[0]}</h1>
-        <button className="btn btn--line" style={{ color: 'var(--paper)' }} onClick={() => { logout(); nav('/'); }}>خروج</button>
-      </div>
+    <div className="wrap">
+      <header className="pagehead" style={{ display: 'flex', alignItems: 'end', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+        <div>
+          <h1>سلام، {user.name.split(' ')[0]}</h1>
+          <p>سفارش‌ها و اطلاعات حسابت.</p>
+        </div>
+        <button className="btn btn--ghost" onClick={() => { logout(); nav('/'); }}>خروج</button>
+      </header>
       {placed && (
         <div className="notice" role="status">
           <CheckIcon width={22} height={22} />
-          <span>سفارش #{formatNumber(placed)} ثبت شد. به‌زودی تأییدش می‌کنیم؛ وضعیتش را همین‌جا دنبال کنید.</span>
+          <span>سفارش #{formatNumber(placed)} ثبت شد. به‌زودی تأییدش می‌کنیم؛ وضعیتش را همین‌جا دنبال کن.</span>
         </div>
       )}
-      <div className="account-layout">
+      <div className="account-grid">
         <div>
           {active && (
-            <section className="callnum" aria-label="سفارش فعال">
-              <div className="callnum__num">
-                <small>شمارهٔ شما</small>
-                <span className="led">{formatNumber(active.id)}</span>
+            <motion.section className="live" aria-label="سفارش فعال" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
+              <div className="live__top">
+                <div className="live__num"><small>سفارش فعال</small>#{formatNumber(active.id)}</div>
+                <div className="live__status">{STATUS_LABELS[active.status]}</div>
               </div>
-              <Lamps status={active.status} />
-            </section>
+              <Progress status={active.status} />
+            </motion.section>
           )}
-          <h2 className="section__title" style={{ color: 'var(--paper)', fontSize: 'var(--fs-heading)', marginBottom: '1rem' }}>سفارش‌های من</h2>
+          <h2 className="section__title" style={{ fontSize: 'var(--fs-title)', marginBottom: '1rem' }}>سفارش‌های من</h2>
           {error && <p className="empty">{error}</p>}
           {!orders && !error && <p className="page-loading">در حال بارگذاری…</p>}
-          {orders && orders.length === 0 && <p className="empty">هنوز سفارشی ثبت نکرده‌اید.</p>}
+          {orders && orders.length === 0 && <p className="empty">هنوز سفارشی ثبت نکرده‌ای.</p>}
           <div className="orders">{orders?.map((o) => <OrderCard key={o.id} order={o} onCancel={cancel} onReorder={reorder} />)}</div>
         </div>
         <Profile />
       </div>
-    </section>
+    </div>
   );
 }

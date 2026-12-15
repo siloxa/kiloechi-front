@@ -40,8 +40,7 @@ export default function AdminLogin() {
             <h1>ورود به پنل مدیریت</h1>
           </div>
         </header>
-        <div className="slip__printer" aria-hidden />
-        <div className="slip">
+        <div className="adminlogin__panel">
         <form className="form" onSubmit={submit}>
           <label>
             نام کاربری مدیر
@@ -52,7 +51,7 @@ export default function AdminLogin() {
             <PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </label>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn btn--ink btn--block btn--lg" disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</button>
+          <button className="btn btn--dark btn--block btn--lg" disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</button>
         </form>
         <p className="adminlogin__foot muted small">
           مشتری هستید؟ <Link to="/login">ورود مشتریان</Link> · <Link to="/">بازگشت به سایت</Link>

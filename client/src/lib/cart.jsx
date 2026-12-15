@@ -24,7 +24,7 @@ const snapshot = (p) => ({
 export function CartProvider({ children }) {
   const [items, setItems] = useState(load);
   const [flash, setFlash] = useState(null);
-  // The most recent add, so "your slip" can print that line in and lift the dish (nonce re-triggers on repeat adds).
+  // The most recent add, so the UI can react to it (nonce re-triggers on repeat adds).
   const [lastAdded, setLastAdded] = useState(null);
   const timer = useRef();
 

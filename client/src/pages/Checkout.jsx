@@ -49,10 +49,13 @@ export default function Checkout() {
   };
 
   return (
-    <section className="page container">
-      <h1 className="page__title">ثبت سفارش</h1>
-      <form className="cart-layout" onSubmit={submit}>
-        <div className="paper form">
+    <div className="wrap">
+      <header className="pagehead">
+        <h1>ثبت سفارش</h1>
+        <p>فقط چند قدم تا یک غذای داغ.</p>
+      </header>
+      <form className="two-col" onSubmit={submit}>
+        <div className="card form">
           <h2>تحویل به</h2>
           <label>نام و نام خانوادگی<input required value={form.name} onChange={set('name')} autoComplete="name" /></label>
           <label>
@@ -80,26 +83,20 @@ export default function Checkout() {
           {error && <p className="error" role="alert">{error}</p>}
         </div>
 
-        <aside>
-          <div className="slip__printer" aria-hidden />
-          <div className="slip">
-            <div className="slip__head">
-              <h2 className="slip__title">فیش شما</h2>
-              <span className="slip__meta">{formatNumber(cart.count)} قلم</span>
-            </div>
-            <ul className="order__lines small">
-              {cart.items.map((i) => (
-                <li key={i.id}><span>{formatNumber(i.quantity)} × {i.name}</span><span className="num">{formatMoney(i.final_price * i.quantity)}</span></li>
-              ))}
-            </ul>
-            <div className="slip__foot">
-              <Totals subtotal={cart.subtotal} savings={cart.savings} total={cart.total} />
-              <button className="btn btn--red btn--block btn--lg" disabled={busy}>{busy ? 'در حال ثبت…' : 'ثبت سفارش'}</button>
-              <Link to="/cart" className="btn btn--line btn--block">بازگشت به فیش</Link>
-            </div>
+        <aside className="card sticky-card" aria-label="خلاصهٔ سفارش">
+          <h2>سفارش شما <span className="muted small num">({formatNumber(cart.count)} قلم)</span></h2>
+          <ul className="order__lines small" style={{ marginTop: 0 }}>
+            {cart.items.map((i) => (
+              <li key={i.id}><span>{formatNumber(i.quantity)} × {i.name}</span><span className="num">{formatMoney(i.final_price * i.quantity)}</span></li>
+            ))}
+          </ul>
+          <div style={{ display: 'grid', gap: '0.8rem', marginTop: '1.2rem' }}>
+            <Totals subtotal={cart.subtotal} savings={cart.savings} total={cart.total} />
+            <button className="btn btn--primary btn--block btn--lg" disabled={busy}>{busy ? 'در حال ثبت…' : 'ثبت سفارش'}</button>
+            <Link to="/cart" className="btn btn--ghost btn--block">بازگشت به سبد</Link>
           </div>
         </aside>
       </form>
-    </section>
+    </div>
   );
 }

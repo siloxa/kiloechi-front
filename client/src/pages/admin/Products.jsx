@@ -45,7 +45,7 @@ function BulkDiscount({ ids, onDone }) {
       <label>درصد تخفیف<input type="number" min={1} max={100} value={pct} onChange={(e) => setPct(e.target.value)} /></label>
       <label>از تاریخ<input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
       <label>تا تاریخ<input type="date" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
-      <button className="btn btn--red" onClick={() => apply(Number(pct))}>اعمال تخفیف</button>
+      <button className="btn btn--primary" onClick={() => apply(Number(pct))}>اعمال تخفیف</button>
       <button className="btn btn--ghost" onClick={() => apply(0)}>حذف تخفیف</button>
       {error && <span className="error" role="alert">{error}</span>}
     </div>
@@ -98,7 +98,7 @@ export default function Products() {
         <h1>محصولات و تخفیف‌ها</h1>
         <div className="row">
           <input className="search" placeholder="جستجوی محصول…" aria-label="جستجوی محصول" value={q} onChange={(e) => setQ(e.target.value)} />
-          <Link to="/admin/products/new" className="btn btn--red">افزودن محصول</Link>
+          <Link to="/admin/products/new" className="btn btn--primary">افزودن محصول</Link>
         </div>
       </div>
 

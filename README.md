@@ -61,16 +61,18 @@ Back up the `data/` (database) and `uploads/` (product photos) folders.
 - The server always recalculates prices when an order is placed. The browser only sends product IDs and quantities, so customers cannot change prices.
 - Each order stores a copy of item names and prices. Editing or deleting a product later doesn't change past orders.
 
-## Design: "The Counter Ticket" (فیش و شماره)
+## Design: "Premium Product Stage" (صحنهٔ محصول پریمیوم)
 
-The site is built like ordering at the counter. A near-black **call board** runs across the top of every page, with yellow LED readouts that only show true data: your own order number and status when you're signed in, otherwise today's real count of discounted dishes. The menu is a set of **thermal slips** with torn edges; adding a dish prints it onto **your slip**, which feeds down out of the board on desktop or sits as a bar along the bottom on phones. Discounts are **red stamps** on the price itself. Order tracking is your number on the board with labeled status **lamps**. In the admin panel, open orders sit on a **kitchen ticket rail** (one column per stage, one button to move an order on).
+The food is the hero, on a calm, bright stage: white and cool studio grey, one confident red block per page, yellow only as a small highlight, and one dark cinematic stage. The goal from the client was "clean and trustworthy" while keeping red and yellow.
 
-Fonts: Lalezar (headlines), Vazirmatn (text), Handjet (LED numbers). Every colour, size and radius is a token at the top of `client/src/styles.css`; DESIGN.md documents them.
+Motion is part of the design: the hero photo frame opens to full-bleed as you scroll, the featured dishes slide sideways under a pinned stage, a tapped dish photo flies into the cart, pages cross-fade, the menu filter pill glides and the grid re-flows, and a dish photo morphs into its quick-view dialog. It is built on GSAP + ScrollTrigger and Lenis (`client/src/lib/motion.js`) and Motion for React, and all of it switches off under the system "reduce motion" setting.
+
+Font: Vazirmatn only. Every colour, size and radius is a token at the top of `client/src/styles.css`; DESIGN.md documents them.
 
 ### Your logo and photos
 
 - **Logo:** save it as `client/public/logo.svg` (or .png) and follow the one-line note in `client/src/components/Logo.jsx`.
-- **Food photos:** upload them per dish in Admin → محصولات و تخفیف‌ها → ویرایش → بارگذاری عکس. Square photos (or cut-outs on a plain background) look best in the slip rows.
+- **Food photos:** upload them per dish in Admin → محصولات و تخفیف‌ها → ویرایش → بارگذاری عکس. Square photos (or cut-outs on a plain background) look best on the product tiles.
 - **Homepage photo:** replace `HERO_IMG` in `client/src/pages/Home.jsx` with one of your own photos (put the file in `client/public/` and use `/your-photo.jpg`).
 
 ## Design and project skills

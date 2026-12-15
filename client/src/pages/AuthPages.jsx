@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { useAuth } from '../lib/auth.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
 
@@ -16,15 +17,13 @@ function useAfterLogin() {
 
 function AuthShell({ title, children, footer }) {
   return (
-    <section className="authpage">
-      <div className="authcard">
-        <div className="slip__printer" aria-hidden />
-        <div className="slip">
-          <div className="slip__head"><h1 className="slip__title">{title}</h1></div>
-          {children}
-          <p className="muted center small" style={{ marginBottom: 0 }}>{footer}</p>
-        </div>
-      </div>
+    <section className="auth">
+      <motion.div className="auth__card" initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+        <h1>{title}</h1>
+        <p>{title === 'ورود' ? 'خوش برگشتی! وارد حسابت شو.' : 'برای سفارش آنلاین یک حساب بساز.'}</p>
+        {children}
+        <p className="auth__alt">{footer}</p>
+      </motion.div>
     </section>
   );
 }
@@ -59,7 +58,7 @@ export function Login() {
         <label>نام کاربری<input dir="ltr" required value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} /></label>
         <label>رمز عبور<PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></label>
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn btn--ink btn--block btn--lg" disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</button>
+        <button className="btn btn--primary btn--block btn--lg" disabled={busy}>{busy ? 'در حال ورود…' : 'ورود'}</button>
       </form>
     </AuthShell>
   );
@@ -105,7 +104,7 @@ export function Register() {
           <span id="pw-hint" className="hint">حداقل ۶ کاراکتر</span>
         </label>
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn btn--ink btn--block btn--lg" disabled={busy}>{busy ? 'در حال ساخت حساب…' : 'ساخت حساب'}</button>
+        <button className="btn btn--primary btn--block btn--lg" disabled={busy}>{busy ? 'در حال ساخت حساب…' : 'ساخت حساب'}</button>
       </form>
     </AuthShell>
   );
