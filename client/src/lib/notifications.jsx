@@ -1,4 +1,4 @@
-// The signed-in customer's in-site messages (payment approved/rejected, order status, refunds).
+// The signed-in customer's in-site messages about order status (confirmed, preparing, on the way, delivered, cancelled).
 // Polled while the site is open; anything new while browsing also pops up as a toast.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from './api.js';

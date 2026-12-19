@@ -8,8 +8,6 @@ const FIELDS = [
   { key: 'hours', label: 'ساعات کاری', placeholder: 'مثلاً هر روز ۱۲ تا ۲۳' },
   { key: 'instagram', label: 'آیدی اینستاگرام', ltr: true, placeholder: 'kiloechi' },
   { key: 'telegram', label: 'آیدی تلگرام', ltr: true },
-  { key: 'card_number', label: 'شماره کارت برای کارت به کارت', ltr: true, hint: '۱۶ رقم. اگر خالی باشد، گزینهٔ کارت به کارت به مشتری نشان داده نمی‌شود. سفارش‌های ثبت‌شده همان کارتی را نشان می‌دهند که هنگام سفارش اعلام شده بود.' },
-  { key: 'card_holder', label: 'نام صاحب کارت' },
 ];
 
 export default function Settings() {

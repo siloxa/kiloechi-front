@@ -7,7 +7,7 @@ import { requireAdmin, publicUser, signToken } from '../auth.js';
 import { checkCredentials, updateProfile } from './auth.js';
 import { withPricing } from '../pricing.js';
 import { loadOrder } from './orders.js';
-import { expireUnpaidOrders, needsRefund, notify, notifyStatus, sendReceipt } from '../payments.js';
+import { notifyStatus } from '../notify.js';
 
 const r = Router();
 
@@ -48,7 +48,6 @@ r.post('/upload', upload.single('image'), (req, res) => {
 
 // ---------- dashboard ----------
 r.get('/stats', (_req, res) => {
-  expireUnpaidOrders();
   const one = (sql) => db.prepare(sql).get().v;
   res.json({
     revenue: one("SELECT COALESCE(SUM(total),0) v FROM orders WHERE status != 'cancelled'"),
@@ -57,8 +56,6 @@ r.get('/stats', (_req, res) => {
     ),
     orders: one('SELECT COUNT(*) v FROM orders'),
     openOrders: one("SELECT COUNT(*) v FROM orders WHERE status IN ('pending','confirmed','preparing','delivering')"),
-    receiptsToReview: one("SELECT COUNT(*) v FROM orders WHERE payment_status = 'under_review' AND status = 'pending'"),
-    refundsDue: one("SELECT COUNT(*) v FROM orders WHERE payment_status = 'refund_due'"),
     customers: one("SELECT COUNT(*) v FROM users WHERE role = 'customer'"),
     products: one('SELECT COUNT(*) v FROM products'),
     onPromo: db.prepare('SELECT * FROM products').all().map((p) => withPricing(p)).filter((p) => p.discount_active).length,
@@ -182,24 +179,12 @@ r.delete('/categories/:id', (req, res) => {
 });
 
 // ---------- orders ----------
-/** The order for the admin: plus other orders that used the same receipt tracking number (possible reuse). */
-function adminOrder(id) {
-  const o = loadOrder(id);
-  if (o?.receipt_tracking)
-    o.tracking_used_by = db
-      .prepare('SELECT id FROM orders WHERE receipt_tracking = ? AND id != ?')
-      .all(o.receipt_tracking, o.id)
-      .map((x) => x.id);
-  return o;
-}
-
 r.get('/orders', (req, res) => {
-  expireUnpaidOrders();
   const { status } = req.query;
   const rows = status
     ? db.prepare('SELECT id FROM orders WHERE status = ? ORDER BY id DESC').all(status)
     : db.prepare('SELECT id FROM orders ORDER BY id DESC').all();
-  res.json(rows.map((o) => adminOrder(o.id)));
+  res.json(rows.map((o) => loadOrder(o.id)));
 });
 
 r.patch('/orders/:id', (req, res) => {
@@ -207,62 +192,11 @@ r.patch('/orders/:id', (req, res) => {
   if (!STATUSES.includes(status)) return res.status(400).json({ error: 'وضعیت نامعتبر است' });
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
   if (!order) return res.status(404).json({ error: 'سفارش پیدا نشد' });
-  if (order.status === status) return res.json(adminOrder(order.id));
-  // The kitchen never starts an unpaid card-to-card order.
-  if (order.payment_method === 'transfer' && status !== 'cancelled' && order.payment_status !== 'approved')
-    return res.status(400).json({ error: 'اول رسید کارت به کارت این سفارش را بررسی و تأیید کنید' });
-  if (order.status === 'cancelled' && order.payment_status === 'refunded')
-    return res.status(400).json({ error: 'وجه این سفارش بازگردانده شده و نمی‌توان آن را دوباره باز کرد' });
-
-  const refund = status === 'cancelled' && needsRefund(order);
-  db.prepare(
-    `UPDATE orders SET status = ?, payment_status = CASE WHEN ? THEN 'refund_due' ELSE payment_status END,
-       updated_at = datetime('now') WHERE id = ?`,
-  ).run(status, refund ? 1 : 0, order.id);
-  notifyStatus(order, status, refund ? 'مبلغی که کارت به کارت کرده بودی به کارتت برمی‌گردد.' : '');
-  res.json(adminOrder(order.id));
-});
-
-// Card-to-card review: approve (also confirms the order), reject with a reason, or record a refund.
-r.post('/orders/:id/payment', (req, res) => {
-  const { action } = req.body;
-  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
-  if (!order) return res.status(404).json({ error: 'سفارش پیدا نشد' });
-  if (order.payment_method !== 'transfer') return res.status(400).json({ error: 'این سفارش کارت به کارت نیست' });
-  const id = new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(order.id);
-
-  if (action === 'approve' || action === 'reject') {
-    if (order.payment_status !== 'under_review') return res.status(400).json({ error: 'رسیدی برای بررسی در این سفارش نیست' });
-    if (order.status !== 'pending') return res.status(400).json({ error: 'این سفارش دیگر در انتظار تأیید نیست' });
+  if (order.status !== status) {
+    db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(status, order.id);
+    notifyStatus(order, status); // the customer sees it under the bell
   }
-  if (action === 'approve') {
-    db.prepare(
-      `UPDATE orders SET payment_status = 'approved', payment_note = '', payment_reviewed_at = datetime('now'),
-         status = 'confirmed', updated_at = datetime('now') WHERE id = ?`,
-    ).run(order.id);
-    notify(order.user_id, order.id, 'success', 'پرداختت تأیید شد', `رسید کارت به کارت سفارش #${id} تأیید شد و سفارشت به آشپزخانه رفت.`);
-  } else if (action === 'reject') {
-    const reason = String(req.body.reason || '').trim().slice(0, 200);
-    if (!reason) return res.status(400).json({ error: 'دلیل رد رسید را بنویسید تا مشتری بداند چه کند' });
-    db.prepare(
-      `UPDATE orders SET payment_status = 'rejected', payment_note = ?, payment_reviewed_at = datetime('now'),
-         updated_at = datetime('now') WHERE id = ?`,
-    ).run(reason, order.id);
-    notify(order.user_id, order.id, 'error', 'رسید پرداخت تأیید نشد', `سفارش #${id}: ${reason} می‌توانی رسید درست را از حساب کاربری دوباره بفرستی.`);
-  } else if (action === 'refunded') {
-    if (order.payment_status !== 'refund_due') return res.status(400).json({ error: 'این سفارش بازگشت وجه ندارد' });
-    db.prepare("UPDATE orders SET payment_status = 'refunded', updated_at = datetime('now') WHERE id = ?").run(order.id);
-    notify(order.user_id, order.id, 'info', 'وجه بازگردانده شد', `مبلغ سفارش #${id} به کارتت برگردانده شد.`);
-  } else {
-    return res.status(400).json({ error: 'عملیات نامعتبر است' });
-  }
-  res.json(adminOrder(order.id));
-});
-
-r.get('/orders/:id/receipt', (req, res) => {
-  const order = db.prepare('SELECT receipt_file FROM orders WHERE id = ?').get(req.params.id);
-  if (!order) return res.status(404).json({ error: 'سفارش پیدا نشد' });
-  sendReceipt(res, order.receipt_file);
+  res.json(loadOrder(order.id));
 });
 
 // ---------- customers ----------

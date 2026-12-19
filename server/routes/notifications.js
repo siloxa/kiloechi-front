@@ -1,14 +1,12 @@
 import { Router } from 'express';
 import { db } from '../db.js';
 import { requireAuth } from '../auth.js';
-import { expireUnpaidOrders } from '../payments.js';
 
-// The customer's in-site messages: payment approved/rejected, order status changes, refunds.
+// The customer's in-site messages about their orders' status.
 const r = Router();
 r.use(requireAuth);
 
 r.get('/', (req, res) => {
-  expireUnpaidOrders();
   const items = db
     .prepare('SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC LIMIT 30')
     .all(req.user.id);

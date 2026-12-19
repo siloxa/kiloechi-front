@@ -70,7 +70,7 @@ export function NotificationBell() {
               <button className="iconbtn" onClick={() => setOpen(false)} aria-label="بستن"><CloseIcon width={18} height={18} /></button>
             </div>
             {items.length === 0 ? (
-              <p className="bell__empty">هنوز پیامی نداری. وضعیت پرداخت و سفارش‌هایت اینجا می‌آید.</p>
+              <p className="bell__empty">هنوز پیامی نداری. وضعیت سفارش‌هایت اینجا می‌آید.</p>
             ) : (
               <ul className="bell__list">
                 {items.map((n) => <Item key={n.id} n={n} onOpen={() => { setOpen(false); nav('/account'); }} />)}

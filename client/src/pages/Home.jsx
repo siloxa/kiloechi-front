@@ -216,7 +216,7 @@ export default function Home() {
             <p className="section__sub">بعد از ثبت سفارش، وضعیتش را در حساب کاربری‌ات زنده می‌بینی.</p>
             <div className="paycard" style={{ marginTop: '2rem' }}>
               <h3>پرداخت هنگام تحویل</h3>
-              <p>نقد یا کارت‌خوان، وقتی سفارشت رسید.</p>
+              <p>پیک کارت‌خوان می‌آورد؛ وقتی سفارشت رسید، همان‌جا درب منزل کارت بکش.</p>
               <Link to="/menu" className="btn btn--primary">سفارش آنلاین</Link>
             </div>
           </div>

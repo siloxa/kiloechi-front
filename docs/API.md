@@ -14,7 +14,7 @@ Part 2 lists the APIs the project **still needs** before going live.
 | Format | JSON request and response bodies (`Content-Type: application/json`), except the image upload, which is `multipart/form-data`. |
 | Language | Error messages are **Persian** and are shown to users as-is: `{ "error": "نام کاربری یا رمز عبور اشتباه است" }`. |
 | Money | Whole **Toman**, as integers. No decimals, no currency conversion on the server. |
-| Digits | Phone numbers, card numbers and usernames may arrive with Persian (`۰-۹`) or Arabic (`٠-٩`) digits. Convert them to ASCII digits before validating and storing. |
+| Digits | Phone numbers and usernames may arrive with Persian (`۰-۹`) or Arabic (`٠-٩`) digits. Convert them to ASCII digits before validating and storing. |
 | Timestamps | `created_at` is UTC, `"YYYY-MM-DD HH:MM:SS"`. The frontend converts to the Solar Hijri calendar for display. |
 | Discount dates | `"YYYY-MM-DD"`, interpreted in the **restaurant's local time**: the start day from 00:00, the end day until 23:59:59, both inclusive. |
 | Empty success | `204 No Content` for deletes. |
@@ -111,18 +111,8 @@ Token claims: `sub` (user id), `role` (`customer` | `admin`), `scope` (`customer
   "phone": "09120000000",
   "address": "تهران، ...",
   "note": "تندتر لطفاً",
-  "payment_method": "transfer",
-  "payment_status": "under_review",
-  "pay_card_number": "6037991234567890",
-  "pay_card_holder": "رستوران کیلوچی",
-  "has_receipt": true,
-  "receipt_tracking": "778899",
-  "receipt_uploaded_at": "2026-11-22 07:12:40",
-  "receipt_deadline": null,
-  "payment_note": "",
-  "payment_reviewed_at": null,
+  "payment_method": "cod",
   "created_at": "2026-11-22 07:10:03",
-  "updated_at": "2026-11-22 07:12:40",
   "items": [
     {
       "id": 31,
@@ -140,15 +130,7 @@ Token claims: `sub` (user id), `role` (`customer` | `admin`), `scope` (`customer
 ```
 
 - `status` is one of: `pending` → `confirmed` → `preparing` → `delivering` → `completed`, or `cancelled`.
-- `payment_method` is `cod` (pay on delivery, cash or card reader) or `transfer` (card-to-card).
-- `payment_status` (card-to-card only; always `none` for `cod`):
-  - `awaiting_receipt` → the customer uploads a receipt → `under_review` → the admin approves (`approved`, which also sets `status = confirmed`) or rejects (`rejected`, with `payment_note` as the reason).
-  - After a rejection the customer can upload again, which returns the order to `under_review`.
-  - No receipt within **30 minutes** of ordering: the order is cancelled automatically and becomes `expired`.
-  - A cancelled order whose receipt was `under_review` or `approved` becomes `refund_due`, then `refunded` once the admin records the refund.
-- `pay_card_number` and `pay_card_holder` are frozen at order time, so changing the card in Settings never changes what an existing order told the customer.
-- `receipt_deadline` (ISO time) is set only while `awaiting_receipt`. `has_receipt` says a receipt is stored; the stored file name is never returned.
-- Admin responses also carry `tracking_used_by`: ids of other orders with the same `receipt_tracking` (a possible reused receipt).
+- `payment_method` is always `cod`: the **only** way to pay is at the door, when the courier arrives with a card reader (POS). There is no card-to-card and no online payment.
 - `items` are a **snapshot**: name, image and prices are copied when the order is placed, so later product edits or deletes never change past orders. `product_id` may point to a deleted product.
 
 ### Restaurant settings
@@ -156,12 +138,11 @@ Token claims: `sub` (user id), `role` (`customer` | `admin`), `scope` (`customer
 ```json
 {
   "address": "", "phone": "", "hours": "",
-  "instagram": "", "telegram": "",
-  "card_number": "", "card_holder": ""
+  "instagram": "", "telegram": ""
 }
 ```
 
-An empty string means "not provided". The frontend hides empty fields, and offers card-to-card payment only when `card_number` is set.
+An empty string means "not provided". The frontend hides empty fields.
 
 ---
 
@@ -244,8 +225,7 @@ Rules. These are critical: never trust prices from the client.
 - `items` must not be empty. Each `quantity` is an integer from 1 to 99. Every `productId` must exist and be active (**400** otherwise).
 - The server **recalculates every price** from the database at the moment of ordering (current discount included). Prices sent by the client are ignored.
 - `subtotal = Σ price × qty`, `total = Σ final_price × qty`, `discount_total = subtotal − total`.
-- `name`, `phone` and `address` are required. `note` is cut to 500 characters. `payment_method` defaults to `cod` when it isn't `cod` or `transfer`.
-- `transfer` is refused (**400**) while no `card_number` is set in Settings. A `transfer` order starts as `payment_status = awaiting_receipt`, with the current card copied onto it.
+- `name`, `phone` and `address` are required. `note` is cut to 500 characters. Any `payment_method` sent by the client is ignored; the server always stores `cod` (pay at the door by card reader).
 - Create the order and all its items in **one transaction**.
 - Save the given phone and address on the user's profile, as defaults for next time.
 
@@ -255,34 +235,20 @@ Rules. These are critical: never trust prices from the client.
 **200** → `Order[]` for the signed-in customer, newest first, each with `items`. The frontend polls this about **every 20 seconds** to update the status lamps.
 
 ### `POST /api/orders/:id/cancel`
-Only the order's owner can cancel, and only while `status = "pending"`. For card-to-card orders, self-cancel is refused once **any** receipt was sent: money may have moved, so the restaurant cancels and refunds.
-**200** → updated `Order` · **404** if not theirs · **400** if not pending or a receipt was sent.
-
-### `POST /api/orders/:id/receipt` (multipart)
-Fields: `receipt` (image file), `tracking` (optional bank tracking number; digits are converted, max 40 characters).
-- Allowed only for the owner's `transfer` order while `status = pending` and `payment_status` is `awaiting_receipt` or `rejected`.
-- Only JPEG, PNG or WEBP up to **6 MB**. The file's **real bytes** are checked, not just its reported type.
-- Receipts are stored in `data/receipts/` (never under the public `/uploads`). A re-upload replaces the previous file.
-**200** → updated `Order` (`payment_status = under_review`) · **400** with a Persian reason.
-
-### `GET /api/orders/:id/receipt`
-The owner's receipt image, with `Cache-Control: private, no-store`. The browser fetches it with the token and shows it from a blob URL.
+Only the order's owner can cancel, and only while `status = "pending"`.
+**200** → updated `Order` · **404** if not theirs · **400** if not pending.
 
 ## 5b. Customer notifications 🔒 customer token
 
-In-site messages about payments and order status. They're created by the server when:
-- a receipt is approved or rejected (the reason is included);
-- the order status changes (confirmed, preparing, on the way, delivered, cancelled);
-- an unpaid card-to-card order expires;
-- a refund is recorded.
+In-site messages shown under the bell in the site header. The server creates one whenever an admin changes an order's status (`confirmed`, `preparing`, `delivering`, `completed`, `cancelled`). The `delivering` message reminds the customer to pay the courier at the door by card reader.
 
 ### `GET /api/notifications`
 **200** →
 ```json
-{ "unread": 1, "items": [ { "id": 7, "order_id": 12, "kind": "success", "title": "پرداختت تأیید شد", "body": "...", "read_at": null, "created_at": "..." } ] }
+{ "unread": 1, "items": [ { "id": 7, "order_id": 12, "kind": "success", "title": "سفارشت تأیید شد", "body": "...", "read_at": null, "created_at": "..." } ] }
 ```
 - Returns the latest 30, newest first. `kind` is `success`, `error` or `info`.
-- The site polls this every **20 seconds**, and also when the window regains focus. It shows a bell count, and a toast for anything new.
+- The site polls this every **20 seconds** and when the window regains focus. It shows an unread count on the bell, and a toast for anything new.
 
 ### `POST /api/notifications/read`
 Body `{ "ids": [7, 8] }` marks those as read; an empty body marks all as read. **204**.
@@ -308,8 +274,6 @@ Dashboard figures. Revenue excludes cancelled orders; "today" uses the restauran
   "revenueToday": 1076000,
   "orders": 18,
   "openOrders": 4,
-  "receiptsToReview": 1,
-  "refundsDue": 0,
   "customers": 11,
   "products": 7,
   "onPromo": 3,
@@ -317,7 +281,7 @@ Dashboard figures. Revenue excludes cancelled orders; "today" uses the restauran
   "recentOrders": [ { "...order row without items..." : "" } ]
 }
 ```
-- `openOrders` counts orders that are pending, confirmed, preparing or delivering. `receiptsToReview` counts pending orders with a receipt `under_review`; `refundsDue` counts orders that are `refund_due`.
+- `openOrders` counts orders that are pending, confirmed, preparing or delivering.
 - `topProducts` lists the top 5 by quantity, from non-cancelled orders.
 - `recentOrders` holds the last 6 orders.
 - The panel polls this about every 20 seconds for the "open orders" counter.
@@ -380,16 +344,7 @@ Bulk discount body. `discount_percent: 0` removes the discount and clears the da
 | Method & path | Body | Result |
 |---|---|---|
 | `GET /api/admin/orders?status=<status>` | — | `Order[]` with items, newest first; `status` is optional |
-| `PATCH /api/admin/orders/:id` | `{ "status": "confirmed" }` | updated `Order` · 400 invalid status · 404 |
-| `POST /api/admin/orders/:id/payment` | `{ "action": "approve" }` · `{ "action": "reject", "reason": "..." }` · `{ "action": "refunded" }` | updated `Order` · 400 with reason |
-| `GET /api/admin/orders/:id/receipt` | — | the receipt image (`private, no-store`) · 404 |
-
-Card-to-card rules, enforced on the server:
-- A `transfer` order cannot move to any status except `cancelled` until its payment is `approved`.
-- `approve` and `reject` need `payment_status = under_review` and `status = pending`. Approving also confirms the order.
-- `reject` requires a reason (max 200 characters), which is sent to the customer.
-- Cancelling an order whose receipt is `under_review` or `approved` sets `refund_due`. `refunded` is allowed only from `refund_due`, and a refunded order can't be reopened.
-- Every status change and payment decision creates a customer notification.
+| `PATCH /api/admin/orders/:id` | `{ "status": "confirmed" }` | updated `Order` · 400 invalid status · 404. A real change also creates a customer notification (section 5b). |
 
 The kitchen rail moves orders forward one stage at a time (`pending → confirmed → preparing → delivering → completed`) and can cancel while an order is pending or confirmed. The history view can set any status, to correct mistakes. The panel polls the list about every **15 seconds**.
 
@@ -403,7 +358,7 @@ The kitchen rail moves orders forward one stage at a time (`pending → confirme
 ### Restaurant settings
 
 `PUT /api/admin/settings` with any subset of the setting keys. It returns the full settings object.
-- Convert digits in `phone` and `card_number`. `card_number` must be empty or exactly **16 digits** (spaces and dashes are removed); otherwise **400**.
+- Convert digits in `phone`.
 - `instagram` and `telegram` are stored as bare handles: strip a leading `@` or a full profile URL.
 - Values are cut to 500 characters.
 
@@ -420,12 +375,6 @@ On first start with an empty database, create:
 # Part 2 — APIs still needed before launch
 
 These are **not built yet**. The current UI either works around them or marks them as open in PRODUCT.md. They're listed by priority.
-
-### P1 — Online payment (Iranian gateway, e.g. Zarinpal)
-Today orders are pay-on-delivery or card-to-card.
-- `POST /api/orders/:id/pay` 🔒 customer → creates a payment request with the gateway and returns `{ "redirectUrl": "..." }`.
-- `GET /api/payments/callback?Authority=...&Status=...` (called by the gateway) → verifies the payment with the gateway's server API, marks the order `paid`, and redirects to `/account?placed=<id>`.
-- Reuse the existing `payment_status` field: add `payment_method = online` with `paid` | `failed`, plus `paid_at` and `gateway_ref`. Verify **server-to-server**; never trust the callback's query string alone. Make verification idempotent.
 
 ### P1 — Delivery fee and service area
 The cart currently says "the delivery fee is announced on confirmation".
@@ -444,7 +393,7 @@ The cart currently says "the delivery fee is announced on confirmation".
 
 ### P2 — Notifications (SMS)
 In-site notifications are built (section 5b). Still missing outside the site:
-- SMS to the customer on payment approved or rejected, `confirmed` and `delivering` (e.g. through an Iranian SMS provider such as Kavenegar), and an alert to staff on each new order. The order's `phone` is already stored in ASCII digits.
+- SMS to the customer on `confirmed` and `delivering` (e.g. through an Iranian SMS provider such as Kavenegar), and an alert to staff on each new order. The order's `phone` is already stored in ASCII digits.
 
 ### P2 — Account recovery
 - `POST /api/auth/password-reset/request { "phone" }` → sends a one-time code by SMS.
@@ -474,9 +423,8 @@ In-site notifications are built (section 5b). Still missing outside the site:
 | JWT, scopes, guards | `server/auth.js` |
 | Customer auth | `server/routes/auth.js` |
 | Public catalog | `server/routes/catalog.js` |
-| Customer orders, receipt upload | `server/routes/orders.js` |
-| Card-to-card rules, notifications, receipt storage, auto-expiry | `server/payments.js` |
-| Customer notifications | `server/routes/notifications.js` |
+| Customer orders | `server/routes/orders.js` |
+| Order-status notifications | `server/notify.js`, `server/routes/notifications.js` |
 | Admin API | `server/routes/admin.js` |
 | Restaurant settings | `server/routes/settings.js` |
 | Digit conversion | `server/text.js` |

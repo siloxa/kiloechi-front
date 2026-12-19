@@ -246,24 +246,16 @@ Slides in from the inline-end side over a scrim; lines animate in and out; total
 The page's single red block: rounded 28px, white heading, white product tiles.
 
 ### Dark stage
-Order tracking explained: a pay-on-delivery card and a vertical yellow rail that fills as you scroll past the five real order statuses.
+Order tracking explained: a pay-at-the-door card ("the courier brings a card reader") and a vertical yellow rail that fills as you scroll past the five real order statuses.
 
-### Card-to-card payment
-Checkout shows two numbered steps on a stage-grey panel:
-1. **Pay this card:** a white card with the card number (4-digit groups, copy button), the holder and the amount (copy button).
-2. **Send the receipt:** a dashed drop area that becomes the photo preview, plus an optional tracking number.
-
-On the account, each card-to-card order has a payment panel:
-- **Yellow soft** while the customer needs to act, with the minutes left, or the rejection reason in error red.
-- **Stage grey** otherwise.
-
-The admin reviews in a two-pane dialog: the receipt photo beside the expected amount, card, customer and tracking number, with a red warning when the tracking number was used before. Approve is the primary button; reject opens one-tap reasons and a text field.
+### Payment note
+Checkout has no payment choice: there is only one way to pay. A stage-grey note with a white card-reader icon (red stroke) says the courier brings a card reader and the customer pays at the door.
 
 ### Notifications
-A stage-grey bell in the header carries a red unread count and opens a white panel of messages (unread rows tinted yellow soft; success icons in OK green, errors in error red). New messages while browsing slide in as toasts under the header and leave after 8 seconds.
+A stage-grey bell in the header carries a red unread count and opens a white panel of messages. Unread rows are tinted yellow soft; success icons are OK green and errors are error red. New messages while browsing slide in as toasts under the header and leave after 8 seconds.
 
 ### Order progress and badges
-Account and admin use the same status vocabulary: a progress bar with labelled steps, and pill badges (live: yellow soft; done: OK soft; warn: red soft for a rejected receipt or a refund due; cancelled: stage grey).
+Account and admin use the same status vocabulary: a progress bar with labelled steps, and pill badges (live: yellow soft; done: OK soft; cancelled: stage grey).
 
 ### Admin
 An "Operate" surface: dark sidebar with a white active pill and a red open-orders count, white stat cards, a grey kanban rail of white order tickets, clean tables and segmented filters. Clarity first; no decorative motion.

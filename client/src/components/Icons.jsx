@@ -62,12 +62,9 @@ export const TrashIcon = (p) => (
 export const BellIcon = (p) => (
   <svg {...base} {...p}><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>
 );
-export const CopyIcon = (p) => (
-  <svg {...base} {...p}><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
-);
-export const UploadIcon = (p) => (
-  <svg {...base} {...p}><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
-);
 export const AlertIcon = (p) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16.5v.01" /></svg>
+);
+export const CardReaderIcon = (p) => (
+  <svg {...base} {...p}><rect x="5" y="2" width="14" height="20" rx="2.5" /><rect x="8" y="5" width="8" height="5" rx="1" /><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" /></svg>
 );

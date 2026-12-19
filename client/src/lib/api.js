@@ -60,11 +60,3 @@ export async function api(path, { method = 'GET', body, form, scope, noRedirect 
   }
   return data;
 }
-
-/** Fetch a protected image (e.g. a payment receipt) with the right session and return an object URL. */
-export async function apiImage(path, { scope } = {}) {
-  const token = tokenStores[scope || scopeFor(path)].get();
-  const res = await fetch(`/api${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'بارگذاری تصویر انجام نشد');
-  return URL.createObjectURL(await res.blob());
-}

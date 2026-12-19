@@ -21,7 +21,7 @@ Kiloechi wants to be remembered for **crispy taste**: the quality and flavor of 
 
 ## Operating Context
 
-- Orders are delivery orders. Payment happens on delivery (cash or card reader) or by card-to-card transfer after staff confirm. There is no online payment gateway yet.
+- Orders are delivery orders. Payment happens **only at the door**: the courier brings a card reader (POS) and the customer pays by bank card on delivery. No card-to-card and no online payment, by the owner's decision.
 - Staff update the order status (pending → confirmed → preparing → on the way → completed). Customers see it on their account page, which refreshes on its own.
 - Discounts are per-product percentages, optionally limited to a date range, and can be applied to several products at once.
 
@@ -30,7 +30,7 @@ Kiloechi wants to be remembered for **crispy taste**: the quality and flavor of 
 - Language: Persian (fa) only, `dir="rtl"`. Numbers and dates shown with Persian digits, dates in the Solar Hijri calendar.
 - Currency: Toman, stored as whole numbers.
 - Stack (existing): React + Vite client, Express + node:sqlite API, JWT auth. See README.md.
-- **Open decisions:** online payment gateway (e.g. Zarinpal), delivery fee and zones, opening hours.
+- **Open decisions:** delivery fee and zones, opening hours. (Payment is settled: card reader at the door only.)
 
 ## Brand Commitments
 

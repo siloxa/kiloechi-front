@@ -9,13 +9,8 @@ import orderRoutes from './routes/orders.js';
 import adminRoutes from './routes/admin.js';
 import settingsRoutes from './routes/settings.js';
 import notificationRoutes from './routes/notifications.js';
-import { expireUnpaidOrders } from './payments.js';
 
 ensureSeed();
-
-// Card-to-card orders with no receipt in time are cancelled (also checked whenever orders are read).
-expireUnpaidOrders();
-setInterval(expireUnpaidOrders, 60_000).unref();
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));

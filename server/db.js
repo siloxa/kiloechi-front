@@ -79,32 +79,7 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 `);
 
-// Card-to-card payments. Receipts hold banking details, so they live in data/receipts (never public)
-// and are served only to the order's owner and to admins.
-export const RECEIPT_DIR = path.join(DATA_DIR, 'receipts');
-fs.mkdirSync(RECEIPT_DIR, { recursive: true });
-
-// Migration: payment columns on orders. payment_status is 'none' for cash on delivery, otherwise
-// awaiting_receipt → under_review → approved | rejected (re-upload goes back to under_review), or expired
-// when no receipt arrives in time;
-// a paid order that gets cancelled becomes refund_due → refunded.
-const orderCols = new Set(db.prepare('PRAGMA table_info(orders)').all().map((c) => c.name));
-for (const [name, def] of [
-  ['payment_status', "TEXT NOT NULL DEFAULT 'none'"],
-  ['pay_card_number', "TEXT NOT NULL DEFAULT ''"], // the card the customer was told to pay, frozen at order time
-  ['pay_card_holder', "TEXT NOT NULL DEFAULT ''"],
-  ['receipt_file', "TEXT NOT NULL DEFAULT ''"],
-  ['receipt_tracking', "TEXT NOT NULL DEFAULT ''"],
-  ['receipt_uploaded_at', 'TEXT'],
-  ['payment_note', "TEXT NOT NULL DEFAULT ''"], // reason shown to the customer when a receipt is rejected
-  ['payment_reviewed_at', 'TEXT'],
-  ['updated_at', 'TEXT'],
-]) {
-  if (!orderCols.has(name)) db.exec(`ALTER TABLE orders ADD COLUMN ${name} ${def}`);
-}
-if (!orderCols.has('payment_status'))
-  db.exec("UPDATE orders SET payment_status = 'awaiting_receipt' WHERE payment_method = 'transfer' AND status = 'pending'");
-
+// Customer in-site messages (order status changes), shown under the bell in the site header.
 db.exec(`
 CREATE TABLE IF NOT EXISTS notifications (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -117,7 +92,6 @@ CREATE TABLE IF NOT EXISTS notifications (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, id);
-CREATE INDEX IF NOT EXISTS orders_payment ON orders(payment_status);
 `);
 
 /** Usernames: 3–30 Latin letters, digits, dot or underscore; stored lowercase. */
