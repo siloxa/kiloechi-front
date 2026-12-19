@@ -89,7 +89,7 @@ export default function ProductForm() {
   return (
     <>
       <div className="admin__head">
-        <h1>{isNew ? 'افزودن محصول' : `ویرایش: ${form.name}`}</h1>
+        <h1 className="is-specific">{isNew ? 'افزودن محصول' : `ویرایش: ${form.name}`}</h1>
         <Link to="/admin/products" className="btn btn--ghost">بازگشت</Link>
       </div>
 

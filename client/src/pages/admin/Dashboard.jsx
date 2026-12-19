@@ -9,7 +9,7 @@ function Readout({ label, value, unit, to }) {
   const body = (
     <>
       <span className="stat__label">{label}</span>
-      <span className="stat__value">{value}{unit && <small> {unit}</small>}</span>
+      <span className="stat__value"><span className="stat__num">{value}</span>{unit && <small>{unit}</small>}</span>
     </>
   );
   return to ? <Link to={to} className="stat">{body}</Link> : <div className="stat">{body}</div>;
@@ -53,16 +53,15 @@ export default function Dashboard() {
             <p className="muted">هنوز سفارشی نیامده است.</p>
           ) : (
             <div className="table-wrap">
-              <table className="table">
-                <thead><tr><th>#</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>زمان</th></tr></thead>
+              <table className="table table--cards">
+                <thead><tr><th>سفارش</th><th>مبلغ</th><th>وضعیت</th><th>زمان</th></tr></thead>
                 <tbody>
                   {s.recentOrders.map((o) => (
                     <tr key={o.id}>
-                      <td>{formatNumber(o.id)}</td>
-                      <td>{o.customer_name}</td>
-                      <td>{formatMoney(o.total)}</td>
-                      <td><StatusBadge status={o.status} /></td>
-                      <td className="muted small">{formatDate(o.created_at)}</td>
+                      <td className="is-main"><strong>#{formatNumber(o.id)} · {o.customer_name}</strong></td>
+                      <td data-label="مبلغ">{formatMoney(o.total)}</td>
+                      <td data-label="وضعیت"><StatusBadge status={o.status} /></td>
+                      <td data-label="زمان" className="muted small is-wide">{formatDate(o.created_at)}</td>
                     </tr>
                   ))}
                 </tbody>

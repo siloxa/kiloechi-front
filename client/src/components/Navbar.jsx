@@ -7,7 +7,7 @@ import { useUI } from '../lib/ui.jsx';
 import { formatNumber } from '../lib/format.js';
 import Logo from './Logo.jsx';
 import { NotificationBell } from './Notifications.jsx';
-import { CartIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx';
+import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from './Icons.jsx';
 
 const LINKS = [
   { to: '/', label: 'خانه', end: true },
@@ -56,6 +56,11 @@ export default function Navbar() {
               {isActive(l) && <motion.span layoutId="nav-dot" className="nav__dot" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
             </NavLink>
           ))}
+          {/* phones: the header search is hidden, so it lives in the menu */}
+          <form className="nav__search" role="search" onSubmit={submit}>
+            <SearchIcon width={18} height={18} aria-hidden />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجوی غذا…" aria-label="جستجو در منو" type="search" />
+          </form>
         </nav>
         <div className="hdr__actions">
           <form className="search" role="search" onSubmit={submit}>
@@ -80,7 +85,10 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
           {user && <NotificationBell />}
-          <Link to={user ? '/account' : '/login'} className="account">{user ? user.name.split(' ')[0] : 'ورود'}</Link>
+          <Link to={user ? '/account' : '/login'} className="account" aria-label={user ? `حساب کاربری ${user.name}` : 'ورود'}>
+            <UserIcon className="account__icon" width={20} height={20} />
+            <span className="account__label">{user ? user.name.split(' ')[0] : 'ورود'}</span>
+          </Link>
           <button className="iconbtn burger" onClick={() => setOpen((o) => !o)} aria-label="باز و بسته کردن منو" aria-expanded={open}>
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>

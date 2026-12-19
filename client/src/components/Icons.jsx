@@ -68,3 +68,6 @@ export const AlertIcon = (p) => (
 export const CardReaderIcon = (p) => (
   <svg {...base} {...p}><rect x="5" y="2" width="14" height="20" rx="2.5" /><rect x="8" y="5" width="8" height="5" rx="1" /><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" /></svg>
 );
+export const UserIcon = (p) => (
+  <svg {...base} {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+);

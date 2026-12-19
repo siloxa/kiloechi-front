@@ -116,7 +116,10 @@ export default function Products() {
       {!products && !error && <p className="muted">در حال بارگذاری…</p>}
       {products && (
         <div className="card table-wrap">
-          <table className="table">
+          <label className="selectall">
+            <input type="checkbox" checked={allOn} onChange={toggleAll} /> انتخاب همه برای تخفیف گروهی
+          </label>
+          <table className="table table--cards table--wide">
             <thead>
               <tr>
                 <th><input type="checkbox" checked={allOn} onChange={toggleAll} aria-label="انتخاب همه" /></th>
@@ -133,19 +136,19 @@ export default function Products() {
             <tbody>
               {shown.map((p) => (
                 <tr key={p.id} className={p.is_active ? '' : 'is-dim'}>
-                  <td><input type="checkbox" checked={selected.has(p.id)} onChange={() => toggle(p.id)} aria-label={`انتخاب ${p.name}`} /></td>
-                  <td>
+                  <td className="is-check"><input type="checkbox" checked={selected.has(p.id)} onChange={() => toggle(p.id)} aria-label={`انتخاب ${p.name}`} /></td>
+                  <td className="is-main">
                     <div className="prodcell">
                       {p.image ? <img src={p.image} alt="" width="44" height="44" /> : <span className="prodcell__ph"><DrumstickIcon width={20} /></span>}
                       <Link to={`/admin/products/${p.id}`}>{p.name}</Link>
                     </div>
                   </td>
-                  <td>{p.category || <span className="muted">—</span>}</td>
-                  <td>{formatMoney(p.price)}</td>
-                  <td>{discountLabel(p)}</td>
-                  <td><strong>{formatMoney(p.final_price)}</strong></td>
-                  <td><input type="checkbox" className="switch" checked={p.is_active} onChange={() => quickUpdate(p, { is_active: !p.is_active })} aria-label={`نمایش ${p.name} در سایت`} /></td>
-                  <td><input type="checkbox" className="switch" checked={p.is_featured} onChange={() => quickUpdate(p, { is_featured: !p.is_featured })} aria-label={`${p.name} در صفحهٔ اول`} /></td>
+                  <td data-label="دسته">{p.category || <span className="muted">—</span>}</td>
+                  <td data-label="قیمت">{formatMoney(p.price)}</td>
+                  <td data-label="تخفیف">{discountLabel(p)}</td>
+                  <td data-label="قیمت نهایی"><strong>{formatMoney(p.final_price)}</strong></td>
+                  <td data-label="نمایش در سایت"><input type="checkbox" className="switch" checked={p.is_active} onChange={() => quickUpdate(p, { is_active: !p.is_active })} aria-label={`نمایش ${p.name} در سایت`} /></td>
+                  <td data-label="ویژهٔ صفحهٔ اول"><input type="checkbox" className="switch" checked={p.is_featured} onChange={() => quickUpdate(p, { is_featured: !p.is_featured })} aria-label={`${p.name} در صفحهٔ اول`} /></td>
                   <td className="actions">
                     <Link to={`/admin/products/${p.id}`} className="btn btn--sm btn--ghost">ویرایش</Link>
                     <button className="btn btn--sm btn--danger" onClick={() => del(p)}>حذف</button>
@@ -153,7 +156,7 @@ export default function Products() {
                 </tr>
               ))}
               {shown.length === 0 && (
-                <tr><td colSpan={9} className="muted center">محصولی پیدا نشد.</td></tr>
+                <tr><td colSpan={9} className="muted center is-empty">محصولی پیدا نشد.</td></tr>
               )}
             </tbody>
           </table>

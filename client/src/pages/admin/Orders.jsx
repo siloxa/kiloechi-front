@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { PAYMENT_LABELS, STATUSES, STATUS_LABELS, formatDate, formatMoney, formatNumber } from '../../lib/format.js';
 import { StatusBadge } from '../account/Account.jsx';
@@ -52,7 +53,9 @@ function Ticket({ order, onMove, busy }) {
 }
 
 export default function Orders() {
-  const [view, setView] = useState('rail');
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view') === 'history' ? 'history' : 'rail';
+  const setView = (v) => setParams(v === 'history' ? { view: 'history' } : {}, { replace: true });
   const [orders, setOrders] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState('');
@@ -77,6 +80,9 @@ export default function Orders() {
   };
 
   const history = (orders || []).filter((o) => !RAIL.includes(o.status));
+  // Narrow screens show one stage at a time; this is the one in view.
+  const [stage, setStage] = useState('pending');
+  const byStage = (s) => (orders || []).filter((o) => o.status === s).sort((a, b) => a.id - b.id);
 
   return (
     <>
@@ -93,17 +99,26 @@ export default function Orders() {
       {!orders && !error && <p className="muted">در حال بارگذاری…</p>}
 
       {orders && view === 'rail' && (
-        <div className="rail">
-          {RAIL.map((stage) => {
-            const list = orders.filter((o) => o.status === stage).sort((a, b) => a.id - b.id);
-            return (
-              <section key={stage} className="rail__col" aria-label={STATUS_LABELS[stage]}>
-                <div className="rail__head"><span>{STATUS_LABELS[stage]}</span><span className="count">{formatNumber(list.length)}</span></div>
-                {list.length === 0 && <p className="rail__empty">خالی</p>}
-                {list.map((o) => <Ticket key={o.id} order={o} onMove={move} busy={busyId === o.id} />)}
-              </section>
-            );
-          })}
+        <div className="board">
+          <div className="stagetabs" role="tablist" aria-label="مرحلهٔ سفارش‌ها">
+            {RAIL.map((s) => (
+              <button key={s} role="tab" aria-selected={stage === s} className={stage === s ? 'is-on' : ''} onClick={() => setStage(s)}>
+                {STATUS_LABELS[s]} <span className="count">{formatNumber(byStage(s).length)}</span>
+              </button>
+            ))}
+          </div>
+          <div className="rail">
+            {RAIL.map((s) => {
+              const list = byStage(s);
+              return (
+                <section key={s} className={`rail__col ${stage === s ? 'is-current' : ''}`} aria-label={STATUS_LABELS[s]}>
+                  <div className="rail__head"><span>{STATUS_LABELS[s]}</span><span className="count">{formatNumber(list.length)}</span></div>
+                  {list.length === 0 && <p className="rail__empty">سفارشی در این مرحله نیست.</p>}
+                  {list.map((o) => <Ticket key={o.id} order={o} onMove={move} busy={busyId === o.id} />)}
+                </section>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -112,17 +127,16 @@ export default function Orders() {
           {history.length === 0 ? (
             <p className="empty">هنوز سفارش تمام‌شده‌ای نیست.</p>
           ) : (
-            <table className="table">
-              <thead><tr><th>#</th><th>مشتری</th><th>زمان</th><th>اقلام</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+            <table className="table table--cards table--wide">
+              <thead><tr><th>سفارش</th><th>زمان</th><th>مبلغ</th><th>اقلام</th><th>وضعیت</th></tr></thead>
               <tbody>
                 {history.map((o) => (
                   <tr key={o.id}>
-                    <td>{formatNumber(o.id)}</td>
-                    <td>{o.customer_name}<br /><span className="muted" dir="ltr">{o.phone}</span></td>
-                    <td className="muted">{formatDate(o.created_at)}</td>
-                    <td>{o.items.map((it) => `${formatNumber(it.quantity)}× ${it.name}`).join('، ')}</td>
-                    <td>{formatMoney(o.total)}</td>
-                    <td>
+                    <td className="is-main"><strong>#{formatNumber(o.id)} · {o.customer_name}</strong><a href={`tel:${o.phone}`} className="muted" dir="ltr">{o.phone}</a></td>
+                    <td data-label="زمان" className="muted">{formatDate(o.created_at)}</td>
+                    <td data-label="مبلغ">{formatMoney(o.total)}</td>
+                    <td data-label="اقلام" className="is-wide">{o.items.map((it) => `${formatNumber(it.quantity)}× ${it.name}`).join('، ')}</td>
+                    <td data-label="وضعیت" className="is-wide">
                       <StatusBadge status={o.status} />
                       <label className="statuspick">
                         <span className="sr-only">وضعیت سفارش {formatNumber(o.id)}</span>

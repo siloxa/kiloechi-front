@@ -40,7 +40,7 @@ export function CartLines() {
               <div className="line__name">{i.name}</div>
               <div className="line__meta num">
                 {formatMoney(i.final_price)}
-                {i.effective_discount > 0 && <> · {formatNumber(i.effective_discount)}٪ تخفیف</>}
+                {i.effective_discount > 0 && <> · <span className="nowrap">{formatNumber(i.effective_discount)}٪ تخفیف</span></>}
               </div>
             </div>
             <div className="line__end">

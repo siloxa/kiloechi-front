@@ -17,20 +17,20 @@ export default function Customers() {
       {!users && !error && <p className="muted">در حال بارگذاری…</p>}
       {users && (
         <div className="card table-wrap">
-          <table className="table">
+          <table className="table table--cards">
             <thead>
               <tr><th>نام</th><th>نام کاربری</th><th>موبایل</th><th>نقش</th><th>سفارش‌ها</th><th>مجموع خرید</th><th>تاریخ عضویت</th></tr>
             </thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td>{u.name}</td>
-                  <td dir="ltr" className="ltr-cell">{u.username}</td>
-                  <td dir="ltr" className="ltr-cell">{u.phone || <span className="muted">—</span>}</td>
-                  <td>{u.role === 'admin' ? <span className="dtag is-live">مدیر</span> : 'مشتری'}</td>
-                  <td>{formatNumber(u.order_count)}</td>
-                  <td>{formatMoney(u.spent)}</td>
-                  <td className="muted small">{formatDate(u.created_at)}</td>
+                  <td className="is-main"><strong>{u.name}</strong></td>
+                  <td data-label="نام کاربری"><span dir="ltr">{u.username}</span></td>
+                  <td data-label="موبایل">{u.phone ? <a href={`tel:${u.phone}`} dir="ltr">{u.phone}</a> : <span className="muted">—</span>}</td>
+                  <td data-label="نقش">{u.role === 'admin' ? <span className="dtag is-live">مدیر</span> : 'مشتری'}</td>
+                  <td data-label="سفارش‌ها">{formatNumber(u.order_count)}</td>
+                  <td data-label="مجموع خرید">{formatMoney(u.spent)}</td>
+                  <td data-label="تاریخ عضویت" className="muted small">{formatDate(u.created_at)}</td>
                 </tr>
               ))}
             </tbody>

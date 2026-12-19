@@ -205,7 +205,9 @@ One family, **Vazirmatn** (variable, 300–900, loaded from Google Fonts), for t
 - A centred container, `max 1280px`, with a fluid gutter `clamp(16px, 4vw, 48px)`.
 - The first viewport is centred and calm: headline, one lead sentence, one red button and one text link, then the framed hero photo below. No split hero, no stats.
 - Sections breathe with generous vertical padding; the featured stage is the only horizontal scroller.
-- Phones (≤ 640px): the pinned scenes switch off, the featured stage becomes a native swipe carousel with snap, product tiles go two-up, categories two-up, and a floating dark cart bar shows the count and total.
+- Phones (≤ 640px): the pinned scenes switch off, the featured stage becomes a native swipe carousel with snap, product tiles go two-up, categories two-up, and a floating dark cart bar shows the count and total. The header search moves into the menu.
+- Small phones (≤ 400px): the account button becomes an icon, and cart lines put quantity and remove under the dish name. Everything is checked from **320px** up.
+- The rule for every page: no sideways scrolling (only the featured carousel and the menu filter pills scroll by design), tap targets at least 40px, numbers never break mid-figure.
 - Logical CSS properties only (`inset-inline`, `margin-inline`, `padding-block`) so RTL is native.
 
 ## Elevation & Depth
@@ -259,6 +261,16 @@ Account and admin use the same status vocabulary: a progress bar with labelled s
 
 ### Admin
 An "Operate" surface: dark sidebar with a white active pill and a red open-orders count, white stat cards, a grey kanban rail of white order tickets, clean tables and segmented filters. Clarity first; no decorative motion.
+
+Responsive behaviour:
+- **≥ 1024px:** the sidebar sits beside the workspace.
+- **< 1024px:** the sidebar is a drawer from the right over a scrim. It closes on tap-outside, Escape and navigation. A sticky top bar shows the logo and the page name; page headings that only repeat it are visually hidden.
+- **≤ 640px:** a bottom tab bar (داشبورد، سفارش‌ها with the open count، محصولات، مشتریان، بیشتر) gives one-tap access; "بیشتر" opens the drawer.
+- **Layout by real space (container queries):**
+  - Stats run 6 across, 3×2 or 2×3, so there's never an orphan card.
+  - The order board shows 4 columns, 2×2, or one stage at a time with 2×2 stage tabs.
+  - Tables become labelled cards when their own box is narrow: 640px, or 920px for many-column tables.
+- **Product form:** a save bar pinned to the bottom of the screen.
 
 ## Do's and Don'ts
 
