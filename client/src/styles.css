@@ -20,6 +20,8 @@
   --on-dark-2: #a8a8b0;
   --ok: #138a45;
   --error: #c4141a;
+  --warn-ink: #8a5a00;
+  --ok-soft: #e6f5ec;
   --c-shadow: rgba(17, 17, 20, 0.22);
   --c-shadow-soft: rgba(17, 17, 20, 0.1);
   --scrim: rgba(14, 14, 16, 0.5);
@@ -366,8 +368,8 @@ p { margin: 0; }
 .order__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
 .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.75rem; border-radius: var(--r-pill); font-weight: 800; font-size: var(--fs-caption); background: var(--stage); color: var(--ink-2); white-space: nowrap; }
 .badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.badge--live { background: var(--yellow-soft); color: #8a5a00; }
-.badge--done { background: #e6f5ec; color: var(--ok); }
+.badge--live { background: var(--yellow-soft); color: var(--warn-ink); }
+.badge--done { background: var(--ok-soft); color: var(--ok); }
 .badge--void { background: var(--stage); color: var(--ink-3); }
 .account-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 2rem; align-items: start; padding-bottom: 5rem; }
 
@@ -436,4 +438,97 @@ p { margin: 0; }
   .price__now { font-size: var(--fs-body); }
   .progress__steps { font-size: 0; }
   .progress__steps li.is-current { font-size: var(--fs-caption); grid-column: 1 / -1; }
+}
+
+/* ---------- card-to-card payment ---------- */
+.radios label { align-items: flex-start; }
+.radios input { margin-top: 0.35rem; flex: none; }
+.radios__text { display: grid; gap: 0.15rem; }
+.radios__text small { font-size: var(--fs-small); font-weight: 400; color: var(--ink-3); line-height: 1.6; }
+.transfer { background: var(--stage); border-radius: var(--r-md); padding: clamp(1rem, 3vw, 1.4rem); }
+.transfer__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; counter-reset: step; }
+.transfer__steps > li { display: grid; gap: 0.7rem; counter-increment: step; }
+.transfer__steps > li > strong { display: flex; align-items: center; gap: 0.6rem; }
+.transfer__steps > li > strong::before {
+  content: counter(step, persian); width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--ink); color: #fff;
+  display: grid; place-items: center; font-size: var(--fs-small); flex: none;
+}
+.paycard-box { background: #fff; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--line); padding: 0.4rem 1rem; display: grid; }
+.payrow { display: flex; align-items: center; gap: 0.8rem; min-height: 52px; }
+.payrow + .payrow { border-top: 1px solid var(--line); }
+.payrow__label { color: var(--ink-3); font-size: var(--fs-small); flex: none; min-width: 6.5rem; }
+.payrow__value { flex: 1; font-size: var(--fs-lead); font-weight: 800; letter-spacing: 0.02em; }
+.payrow__value[dir='ltr'] { text-align: right; }
+.payrow__copy {
+  flex: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 38px; padding: 0 0.8rem; border: 0;
+  border-radius: var(--r-pill); background: var(--stage); font-weight: 700; font-size: var(--fs-small); transition: background var(--t-fast);
+}
+.payrow__copy:hover { background: var(--line); }
+.receipt { display: grid; gap: 0.9rem; }
+.receipt__drop {
+  display: grid; place-items: center; gap: 0.35rem; min-height: 150px; padding: 1.2rem; text-align: center; cursor: pointer;
+  border: 2px dashed #cfcfd6; border-radius: var(--r-sm); background: #fff; color: var(--ink-2); font-weight: 600;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.receipt__drop:hover { border-color: var(--ink); }
+.receipt__drop:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.receipt__drop.has-file { position: relative; padding: 0; overflow: hidden; border-style: solid; border-color: var(--line); }
+.receipt__drop.has-file img { width: 100%; max-height: 260px; object-fit: contain; background: var(--stage); }
+.receipt__change { position: absolute; bottom: 10px; inset-inline-start: 10px; padding: 0.25rem 0.8rem; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: var(--fs-small); }
+.receipt-img { display: block; border-radius: var(--r-sm); overflow: hidden; background: var(--stage); }
+.receipt-img img { width: 100%; max-height: 420px; object-fit: contain; }
+.receipt-img.is-loading { min-height: 180px; }
+.badge--warn { background: var(--red-soft); color: var(--error); }
+
+.paybox { display: grid; gap: 0.7rem; margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--r-sm); background: var(--stage); }
+.paybox.is-action { background: var(--yellow-soft); }
+.paybox__head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+.paybox__reason { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.7rem 0.9rem; border-radius: var(--r-sm); background: #fff; color: var(--error); font-size: var(--fs-small); }
+.paybox__reason svg { flex: none; margin-top: 0.2rem; }
+.paybox__form { margin-top: 0.3rem; }
+.paybox__receipt summary { cursor: pointer; font-weight: 700; font-size: var(--fs-small); min-height: var(--tap); display: flex; align-items: center; }
+.paybox__receipt .receipt-img { margin-bottom: 0.5rem; }
+
+/* ---------- notifications ---------- */
+.bell { position: relative; }
+.bell__btn { background: var(--stage); }
+.bell__count {
+  position: absolute; top: -2px; inset-inline-end: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-pill);
+  background: var(--red); color: #fff; font-size: var(--fs-caption); font-weight: 900; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff;
+}
+.bell__panel {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 70; width: min(380px, calc(100vw - 24px));
+  background: #fff; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line), var(--shadow-lift); overflow: hidden;
+  transform-origin: top left;
+}
+.bell__head { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.6rem 0.4rem 1.1rem; border-bottom: 1px solid var(--line); }
+.bell__head strong { font-size: var(--fs-lead); font-weight: 900; }
+.bell__empty { padding: 2rem 1.2rem; text-align: center; color: var(--ink-3); font-size: var(--fs-small); }
+.bell__list { list-style: none; margin: 0; padding: 0.4rem; max-height: min(60vh, 460px); overflow: auto; overscroll-behavior: contain; }
+.note {
+  width: 100%; display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem; border: 0; border-radius: var(--r-sm);
+  background: transparent; text-align: start; transition: background var(--t-fast);
+}
+.note:hover { background: var(--stage); }
+.note.is-unread { background: var(--yellow-soft); }
+.note__icon { flex: none; width: 32px; height: 32px; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--stage); color: var(--ink-2); }
+.note--success .note__icon { background: var(--ok-soft); color: var(--ok); }
+.note--error .note__icon { background: var(--red-soft); color: var(--error); }
+.note__text { display: grid; gap: 0.15rem; font-size: var(--fs-small); line-height: 1.65; color: var(--ink-2); }
+.note__text strong { color: var(--ink); font-size: var(--fs-body); }
+.note__time { font-size: var(--fs-caption); color: var(--ink-3); }
+.toasts { position: fixed; z-index: 95; top: calc(var(--header-h) + 12px); inset-inline-end: 16px; display: grid; gap: 0.6rem; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.toast {
+  pointer-events: auto; display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.85rem 0.6rem 0.85rem 0.9rem;
+  background: #fff; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line), var(--shadow-lift);
+}
+.toast__text { flex: 1; display: grid; gap: 0.15rem; border: 0; background: none; padding: 0; text-align: start; font-size: var(--fs-small); color: var(--ink-2); line-height: 1.65; }
+.toast__text strong { color: var(--ink); font-size: var(--fs-body); }
+.toast__close { width: 32px; height: 32px; flex: none; }
+@media (max-width: 640px) {
+  .bell__btn { width: 40px; height: 40px; }
+  .bell__panel { position: fixed; top: calc(var(--header-h) + 6px); inset-inline: 12px; width: auto; }
+  .toasts { inset-inline: 12px; width: auto; }
+  .payrow { flex-wrap: wrap; gap: 0.2rem 0.8rem; padding-block: 0.5rem; }
+  .payrow__label { min-width: 0; width: 100%; }
 }

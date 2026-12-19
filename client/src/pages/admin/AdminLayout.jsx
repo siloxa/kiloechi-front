@@ -22,8 +22,9 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false);
   // Open orders as a count on the Orders link, refreshed while the panel is open.
   const [openOrders, setOpenOrders] = useState(0);
+  const [toReview, setToReview] = useState(0);
   useEffect(() => {
-    const load = () => api('/admin/stats').then((s) => setOpenOrders(s.openOrders)).catch(() => {});
+    const load = () => api('/admin/stats').then((s) => { setOpenOrders(s.openOrders); setToReview(s.receiptsToReview); }).catch(() => {});
     load();
     const t = setInterval(load, 20000);
     return () => clearInterval(t);
@@ -41,6 +42,7 @@ export default function AdminLayout() {
             <NavLink key={to} to={to} end={end}>
               <Icon width={20} height={20} /> {label}
               {to === '/admin/orders' && openOrders > 0 && <span className="count" aria-label={`${formatNumber(openOrders)} سفارش باز`}>{formatNumber(openOrders)}</span>}
+              {to === '/admin/orders' && toReview > 0 && <span className="count count--review" aria-label={`${formatNumber(toReview)} رسید منتظر بررسی`} title="رسید منتظر بررسی">{formatNumber(toReview)}</span>}
             </NavLink>
           ))}
         </nav>

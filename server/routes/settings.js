@@ -21,6 +21,11 @@ r.put('/admin/settings', requireAdmin, (req, res) => {
   const stmt = db.prepare(
     'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
   );
+  if ('card_number' in req.body) {
+    const card = latinDigits(req.body.card_number).replace(/[\s-]/g, '');
+    if (card && !/^\d{16}$/.test(card)) return res.status(400).json({ error: 'شماره کارت باید ۱۶ رقم باشد' });
+    req.body.card_number = card;
+  }
   for (const key of SETTING_KEYS) {
     if (!(key in req.body)) continue;
     let value = String(req.body[key] ?? '').trim().slice(0, 500);

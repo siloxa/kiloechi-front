@@ -5,6 +5,8 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Overlays from './components/Overlays.jsx';
 import { UIProvider } from './lib/ui.jsx';
+import { NotificationsProvider } from './lib/notifications.jsx';
+import { Toasts } from './components/Notifications.jsx';
 import { ScrollTrigger, prefersReducedMotion, scrollToTarget, startSmoothScroll } from './lib/motion.js';
 import { RequireAuth } from './lib/auth.jsx';
 import { useCart } from './lib/cart.jsx';
@@ -47,6 +49,7 @@ function SiteLayout() {
     startSmoothScroll();
   }, []);
   return (
+    <NotificationsProvider>
     <UIProvider>
       <Navbar />
       {/* Page transitions: the old page fades up and out, the new one rises in; scroll resets in between. */}
@@ -57,9 +60,11 @@ function SiteLayout() {
       </AnimatePresence>
       <Footer />
       <Overlays />
+      <Toasts />
       <HashScroller />
       <div className="sr-only" role="status" aria-live="polite">{flash}</div>
     </UIProvider>
+    </NotificationsProvider>
   );
 }
 

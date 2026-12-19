@@ -21,8 +21,22 @@ export const STATUSES = Object.keys(STATUS_LABELS);
 
 export const PAYMENT_LABELS = {
   cod: 'پرداخت هنگام تحویل (نقد یا کارت‌خوان)',
-  transfer: 'کارت به کارت پس از تأیید سفارش',
+  transfer: 'کارت به کارت',
 };
+
+/** Card-to-card payment states (cash orders are 'none'). */
+export const PAYMENT_STATUS_LABELS = {
+  awaiting_receipt: 'منتظر رسید پرداخت',
+  under_review: 'رسید در حال بررسی',
+  approved: 'پرداخت تأیید شد',
+  rejected: 'رسید تأیید نشد',
+  expired: 'رسید به‌موقع نرسید',
+  refund_due: 'در انتظار بازگشت وجه',
+  refunded: 'وجه بازگردانده شد',
+};
+
+/** 6037991234567890 → 6037 9912 3456 7890 */
+export const formatCard = (c) => String(c || '').replace(/(\d{4})(?=\d)/g, '$1 ');
 
 /** Persian/Arabic digits → ASCII, for number inputs typed on a Persian keyboard. */
 export const latinDigits = (s) =>

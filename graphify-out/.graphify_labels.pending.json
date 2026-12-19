@@ -10,5 +10,15 @@
   "8": "Kiloechi – Fried Chicken Ordering Website",
   "9": "App.jsx",
   "10": "Kiloechi – project instructions",
-  "11": "Surface brief: Kiloechi site (home, menu, cart, checkout, account) + admin panel"
+  "11": "Surface brief: Kiloechi site (home, menu, cart, checkout, account) + admin panel",
+  "12": "kiloechi-front",
+  "13": "6. Admin panel 🔒 admin token (except login)",
+  "14": "Kiloechi — Backend API Specification",
+  "15": "2. Data shapes",
+  "16": "5. Customer orders 🔒 customer token",
+  "17": "3. Public endpoints (no token)",
+  "18": "4. Customer authentication",
+  "19": "release.sh",
+  "20": "release-prod.sh",
+  "21": "release-stage.sh"
 }

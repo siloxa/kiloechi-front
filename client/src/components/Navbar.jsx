@@ -6,6 +6,7 @@ import { useCart } from '../lib/cart.jsx';
 import { useUI } from '../lib/ui.jsx';
 import { formatNumber } from '../lib/format.js';
 import Logo from './Logo.jsx';
+import { NotificationBell } from './Notifications.jsx';
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx';
 
 const LINKS = [
@@ -78,6 +79,7 @@ export default function Navbar() {
               </motion.span>
             </AnimatePresence>
           </button>
+          {user && <NotificationBell />}
           <Link to={user ? '/account' : '/login'} className="account">{user ? user.name.split(' ')[0] : 'ورود'}</Link>
           <button className="iconbtn burger" onClick={() => setOpen((o) => !o)} aria-label="باز و بسته کردن منو" aria-expanded={open}>
             {open ? <CloseIcon /> : <MenuIcon />}

@@ -3,8 +3,8 @@
 Online menu and ordering for Kiloechi, built from the "Simple Fried Chicken Website" Figma design. The site is **Persian (right-to-left)**, with prices in **Toman** and dates in the Solar Hijri calendar. It has:
 
 - **Public site**: hero, menu carousel, the "کمبو اقتصادی" (combo) banner and footer, plus a full menu page with category, promo and search filters.
-- **Customer panel**: register/login with **username and password**, cart, checkout (pay on delivery, or card-to-card once the restaurant's card number is set), order history with live status tracking, cancel a pending order, reorder, and profile/password editing.
-- **Admin panel** (`/admin`, its own login at `/admin/login`): sales dashboard, product create/edit/delete with photo upload, **per-product discounts** with optional start/end dates, **bulk discounts** across selected products, show/hide and "featured" toggles, categories, order management with status updates, a customer list, and a **Settings** page for the restaurant's address, phone, hours, Instagram/Telegram and card number. Anything left empty stays hidden on the site, so nothing is invented.
+- **Customer panel**: register/login with **username and password**, cart, checkout (pay on delivery, or **card-to-card with a receipt photo** once the restaurant's card number is set), order history with live status tracking, in-site **notifications** (bell and pop-ups) for payment approval or rejection and status changes, cancel a pending order, reorder, and profile/password editing.
+- **Admin panel** (`/admin`, its own login at `/admin/login`): sales dashboard, product create/edit/delete with photo upload, **per-product discounts** with optional start/end dates, **bulk discounts** across selected products, show/hide and "featured" toggles, categories, order management with status updates and **card-to-card receipt review** (approve, reject with a reason, record refunds), a customer list, and a **Settings** page for the restaurant's address, phone, hours, Instagram/Telegram and card number. Anything left empty stays hidden on the site, so nothing is invented.
 
 Stack: React + Vite (frontend), Express (API), SQLite through Node's built-in `node:sqlite` (no database server needed), JWT auth.
 
@@ -100,6 +100,11 @@ client/src/
 ## Notes
 
 - Starter product photos are Unsplash links. Replace them with your own in **Admin → Products → Edit → Upload photo**.
-- Online payment isn't included. Checkout offers pay-on-delivery or card-to-card, which staff confirm by changing the order status. An Iranian gateway (e.g. Zarinpal) can be added in `server/routes/orders.js`.
+- Online payment isn't included. Checkout offers pay-on-delivery or card-to-card. An Iranian gateway (e.g. Zarinpal) can be added later; see `docs/API.md`.
+- **How card-to-card works:**
+  1. The customer pays into the card set in Settings, then uploads the receipt photo (at checkout, or from their account within 30 minutes; otherwise the order is cancelled automatically).
+  2. Staff open the receipt in Admin → سفارش‌ها, check the deposit in the bank account, then **approve** (this also confirms the order) or **reject** with a reason. The customer is notified either way, and after a rejection can send a new receipt.
+  3. If a paid order is cancelled, it's marked "awaiting refund" until staff record the refund.
+  4. Receipts are kept privately in `data/receipts/`, back that folder up with `data/`. Self-cancel is blocked once a receipt was sent.
 - Fill in **Admin → اطلاعات رستوران** (Settings) before launch; the footer and the card-to-card option appear only once those details exist.
 - To reset everything, stop the server and delete the `data/` and `uploads/` folders.

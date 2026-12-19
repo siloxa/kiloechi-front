@@ -39,6 +39,8 @@ export default function Dashboard() {
       </div>
       <div className="stats">
         <Readout label="سفارش‌های باز" value={formatNumber(s.openOrders)} to="/admin/orders" />
+        {s.receiptsToReview > 0 && <Readout label="رسید منتظر بررسی" value={formatNumber(s.receiptsToReview)} to="/admin/orders" />}
+        {s.refundsDue > 0 && <Readout label="منتظر بازگشت وجه" value={formatNumber(s.refundsDue)} to="/admin/orders" />}
         <Readout label="فروش امروز" value={formatNumber(s.revenueToday)} unit="تومان" />
         <Readout label="کل فروش" value={formatNumber(s.revenue)} unit="تومان" />
         <Readout label="همهٔ سفارش‌ها" value={formatNumber(s.orders)} to="/admin/orders" />

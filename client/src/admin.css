@@ -147,3 +147,39 @@ a.stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   .admin__side { transition: none; }
   a.stat:hover { transform: none; }
 }
+
+/* ---------- card-to-card review ---------- */
+.count--review { background: var(--yellow); color: var(--ink); margin-inline-start: 0.25rem; }
+.admin-alert { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; margin-bottom: 1.2rem; border-radius: var(--r-sm); background: var(--yellow-soft); color: var(--warn-ink); font-weight: 700; }
+.admin-alert svg { flex: none; }
+.ticket__pay { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0.7rem; margin-bottom: 0.7rem; border-radius: var(--r-sm); background: var(--stage); }
+.ticket__pay.is-review { background: var(--yellow-soft); }
+.table .ticket__pay { margin: 0; background: transparent; padding: 0; justify-content: flex-start; }
+.review-back { position: fixed; inset: 0; z-index: 90; background: var(--scrim); }
+.review {
+  position: fixed; z-index: 91; inset: 0; margin: auto; width: min(960px, 100% - 32px); height: fit-content; max-height: calc(100dvh - 32px);
+  overflow: auto; background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-lift); display: grid; grid-template-columns: 1fr 1fr;
+}
+.review__close { position: absolute; top: 12px; inset-inline-end: 12px; background: #fff; box-shadow: var(--shadow-soft); z-index: 2; }
+.review__media { background: var(--stage); padding: 1rem; display: grid; place-items: center; min-height: 320px; }
+.review__media .receipt-img { width: 100%; background: transparent; }
+.review__media .receipt-img img { max-height: calc(100dvh - 96px); }
+.review__body { padding: clamp(1.3rem, 3vw, 2rem); display: grid; gap: 1rem; align-content: start; }
+.review__body h2 { font-size: var(--fs-title); font-weight: 900; padding-inline-end: 3rem; }
+.review__facts { margin: 0; display: grid; gap: 0.1rem; }
+.review__facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.review__facts dt { color: var(--ink-3); font-size: var(--fs-small); }
+.review__facts dd { margin: 0; font-weight: 700; text-align: end; }
+.review__warn { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.7rem 0.9rem; border-radius: var(--r-sm); background: var(--red-soft); color: var(--error); font-weight: 700; font-size: var(--fs-small); }
+.review__warn svg { flex: none; margin-top: 0.15rem; }
+.review__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.review__actions .btn:first-child { flex: 1; }
+.review__reject .chips { display: grid; width: auto; border-radius: var(--r-sm); margin: 0; box-shadow: 0 0 0 1px var(--line); }
+.review__reject .chip { min-height: 40px; padding-inline: 0.9rem; border-radius: var(--r-sm); text-align: start; font-size: var(--fs-small); }
+.review__reject .chip:hover { background: var(--stage); }
+.review__reject .chip.is-on { background: var(--ink); }
+@media (max-width: 760px) {
+  .review { grid-template-columns: 1fr; }
+  .review__media { min-height: 220px; }
+  .review__media .receipt-img img { max-height: 42dvh; } /* keep the amount and the decision in view */
+}
